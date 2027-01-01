@@ -19,10 +19,16 @@ Only the fingerprint goes on chain, so your name and your promise stay off it. T
 - `src/data/promises.js` has the promises, the fingerprint and the checks
 - `src/story/pages/` has one file per screen
 - `src/story/flow.js` turns each screen into the next one
-- `api/promise.js` writes to Solana
+- `api/public.js` reads anyone's public year
 - `api/login.js`, `callback.js` and `year.js` are for private repos
+- `api/_github.js` is the part that talks to GitHub
+- `api/promise.js` writes to Solana
 
-Public years are read in your browser. Private repos need you to sign in with GitHub. The sign-in sits in an encrypted cookie for ten minutes at most, and there is no database.
+## Your data
+
+There is no database. Public years come from a token that can only see public repos, and Vercel keeps each answer for a day. If that token runs out, your browser asks GitHub itself.
+
+For private repos you sign in on GitHub and pick which ones it can read. The sign-in sits in an encrypted cookie for ten minutes at most and is deleted as soon as your year is read. That part only ever asks GitHub about whoever signed in, so nobody can open someone else's.
 
 ## Run it
 
@@ -32,9 +38,9 @@ npm test
 npx vercel dev
 ```
 
-Looking up public accounts needs no setup. For the rest, copy `.env.example`:
+It works with no setup, but only reads your newest 900 public commits. For everything else, copy `.env.example`:
 
-- `SOLANA_KEY` comes from `npm run wallet`. Top the address up at faucet.solana.com, on devnet
-- `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` come from a GitHub App with read access to Contents and Metadata, and `/api/callback` as its callback
-- `SESSION_SECRET` is any long random string
-- `SITE_URL` is where the site lives, with no slash at the end
+- `GITHUB_TOKEN` is a fine-grained token with public repositories, read-only
+- `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` come from a GitHub App that can read Contents and Metadata. Its callback is `/api/callback`, and "Request user authorization during installation" is on
+
+The Solana test wallet is made from the client secret, so it needs no key of its own. Open `/api/promise` to see its address and balance. If it's empty, top it up at faucet.solana.com.

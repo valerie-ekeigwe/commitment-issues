@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { callbackUrl, cookie, redirect, seal } from './_session.js';
+import { callbackUrl, cookie, redirect, seal, siteUrl } from './_session.js';
 
 const APP = process.env.GITHUB_APP || 'commitment-issues-2026';
 
@@ -7,6 +7,10 @@ const APP = process.env.GITHUB_APP || 'commitment-issues-2026';
 export default function login(req, res) {
   const { GITHUB_CLIENT_ID: id, GITHUB_CLIENT_SECRET: secret } = process.env;
   if (!id || !secret) return redirect(res, '/#signin-off');
+
+  // GitHub always sends people back to the main address, so start from there too
+  const home = new URL(siteUrl());
+  if (req.headers.host && req.headers.host !== home.host) return redirect(res, new URL(req.url, home).href);
 
   const state = randomBytes(24).toString('base64url');
   const picking = new URL(req.url, 'http://x').searchParams.has('repos');

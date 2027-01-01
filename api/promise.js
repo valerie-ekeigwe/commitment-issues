@@ -25,7 +25,8 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'GET') return showWallet(res);
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
-  if (req.headers.origin !== siteUrl()) return res.status(403).json({ error: 'origin' });
+  if (req.headers.origin !== `https://${req.headers.host}` && req.headers.origin !== siteUrl())
+    return res.status(403).json({ error: 'origin' });
   const { login, ids } = req.body || {};
   if (typeof login !== 'string' || !/^[a-z\d][a-z\d-]{0,38}$/i.test(login) || !validIds(ids))
     return res.status(400).json({ error: 'promise' });

@@ -80,6 +80,12 @@ test('picking repos signs you in on the same GitHub page', async () => {
   assert.equal(sentBody.code_verifier, undefined);
 });
 
+test('signing in from a preview address starts again on the main one', () => {
+  const r = reply();
+  login({ url: '/api/login?repos', headers: { host: 'preview.test' } }, r);
+  assert.equal(r.headers.Location, 'https://x.test/api/login?repos');
+});
+
 test('nobody sees a crash page when the keys are missing', () => {
   const { GITHUB_CLIENT_ID: id } = process.env;
   delete process.env.GITHUB_CLIENT_ID;

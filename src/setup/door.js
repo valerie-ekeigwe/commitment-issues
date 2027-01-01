@@ -3,6 +3,8 @@ import { put } from '../art/draw.js';
 import { privateYear, publicYear } from '../data/github.js';
 import { VALERIES_THINGS, state } from '../state.js';
 import { ask } from './ask.js';
+import { go } from './travel.js';
+import { startWaiting } from './waiting.js';
 
 const TRAIL = ['#FF9DBB', '#FFB38A', '#FFE9E2', '#D93C1C'];
 const WHY = {
@@ -14,6 +16,8 @@ const WHY = {
 
 const SIGN_IN = {
   '#signin-failed': "The GitHub sign-in didn't finish. Try again.",
+  '#promise-failed': "Solana didn't answer, so your promise wasn't saved. Try again.",
+  '#not-you': 'You signed in as someone else. You can only make promises for your own account.',
   '#signin-off': "GitHub sign-in isn't ready yet. You can still type a username.",
 };
 
@@ -69,18 +73,29 @@ async function lookUp(e) {
   if (!/^[a-z\d][a-z\d-]{0,38}$/i.test(login))
     return complain("That doesn't look like a GitHub username. They only use letters, numbers and dashes.");
 
+  if (login.toLowerCase() === MINE) return openMine();
   button.disabled = true;
-  $('#say').textContent = `Reading ${login}'s year. Big accounts can take half a minute.`;
+  await read(login, () => publicYear(login), `${login} has no public commits in 2026.`);
+  button.disabled = false;
+}
+
+// shows the waiting screen for as long as GitHub takes, and a moment at least so it never blinks
+async function read(login, getYear, empty) {
+  const arrived = login ? go('wait') : null;
+  const stop = startWaiting(login);
+  let problem;
   try {
-    if (login.toLowerCase() === MINE) return await openMine();
-    const data = await publicYear(login);
-    if (!data.commits.length) return complain(`${login} has no public commits in 2026.`);
-    meet(data);
+    const [data] = await Promise.all([getYear(), arrived, wait(1500)]);
+    if (data.commits.length) return meet(data, { signedIn: !login });
+    problem = empty;
   } catch (error) {
-    complain(WHY[error.message] || WHY.offline);
+    problem = WHY[error.message] || WHY.offline;
   } finally {
-    button.disabled = false;
+    stop();
   }
+  await arrived;
+  await go('door');
+  complain(problem);
 }
 
 // my own year is saved, so my private projects can be known without being public
@@ -102,15 +117,7 @@ async function typeTitle() {
 async function comeBack(from) {
   history.replaceState(null, '', '/');
   if (SIGN_IN[from]) return complain(SIGN_IN[from]);
-  if (from !== '#mine') return;
-  $('#say').textContent = 'Reading your year. This can take half a minute if you commit a lot.';
-  try {
-    const data = await privateYear();
-    if (!data.commits.length) return complain(`${data.login} has no commits in 2026.`);
-    meet(data, { signedIn: true });
-  } catch (error) {
-    complain(WHY[error.message] || WHY.offline);
-  }
+  if (from === '#mine') await read(null, privateYear, 'You have no commits in 2026.');
 }
 
 export function openDoor() {

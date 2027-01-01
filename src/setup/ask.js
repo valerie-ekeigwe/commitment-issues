@@ -38,7 +38,8 @@ export function ask() {
     : 'You choose which ones on GitHub';
   pick(state.signedIn && hasPrivate());
   showThings();
-  go('ask');
+  // you already picked on GitHub, so there's nothing left to ask
+  go(state.signedIn && hasPrivate() ? 'extra' : 'ask');
 }
 
 export function wireAsk() {

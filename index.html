@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Commitment Issues</title>
 <meta name="description" content="What you actually did on GitHub in 2026. ">
+<script src="src/arrive.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,600..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles/base.css">
 <link rel="stylesheet" href="styles/setup.css">
@@ -24,6 +25,12 @@
  </div>
 </section>
 
+<section class="v" id="wait" hidden>
+ <div class="in"><h2>Going through your GitHub.</h2><p role="status"></p></div>
+ <div class="fig" id="walker"></div>
+ <div id="road" aria-hidden="true"></div>
+</section>
+
 <section class="v step" id="ask" hidden>
  <div class="l"><h2>Is this you?<br><span id="login"></span></h2><p>Which repos should I look at? I only read dates, commit messages and line counts.</p>
   <button type="button" class="pick" data-repos="public" aria-pressed="true"><b>Public repos</b><span id="public-size"></span></button>
@@ -41,7 +48,7 @@
 
 <section class="v" id="read" hidden><div id="progress">0</div><div id="log" aria-hidden="true"></div><div class="fig" id="sneak"></div></section>
 
-<section class="v" id="issue" hidden><div id="bars"></div><div id="pages"></div><div id="nav"><button type="button" id="back">Back</button><button type="button" id="next">Next</button></div><div id="detail" hidden></div></section>
+<section class="v" id="issue" hidden><div id="bars"></div><div id="pages"></div><div id="nav"><button type="button" id="back">Back</button><button type="button" id="mute">Sound on</button><button type="button" id="next">Next</button></div><div id="detail" hidden></div></section>
 <div id="squares" class="v"></div>
 </main>
 <script type="module" src="src/main.js"></script>

@@ -344,3 +344,65 @@
 #coat {
   height: 100%;
 }
+
+#wait {
+  background: var(--nv);
+  color: var(--cr);
+}
+.back #door {
+  display: none;
+}
+.back #wait {
+  display: block;
+}
+#wait .in {
+  position: absolute;
+  left: calc(var(--u) * 6);
+  right: calc(var(--u) * 6);
+  top: calc(var(--u) * 7);
+}
+#wait h2 {
+  font-size: calc(var(--u) * 6.4);
+  font-weight: 900;
+  font-stretch: 80%;
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+}
+#wait p {
+  font-size: calc(var(--u) * 2.3);
+  margin-top: calc(var(--u) * 1.6);
+}
+#road {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--u) * 5);
+  display: flex;
+}
+#road i {
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  border: 3px solid var(--nv);
+  background: #1d2e6e;
+}
+#walker {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--u) * 5 + 5vw);
+  height: calc(var(--u) * 26);
+  transition: transform 0.2s ease-out;
+  transform-origin: 50% 100%;
+}
+@media (max-aspect-ratio: 1/1) {
+  #wait .in {
+    left: calc(var(--u) * 2.4);
+    right: calc(var(--u) * 2.4);
+  }
+  #wait h2 {
+    font-size: calc(var(--u) * 4.6);
+  }
+  #walker {
+    bottom: calc(var(--u) * 5 + 11.2vw);
+    height: calc(var(--u) * 24);
+  }
+}

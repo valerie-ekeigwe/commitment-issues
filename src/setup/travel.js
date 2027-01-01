@@ -1,8 +1,16 @@
 import { $, $$, SPRING, animate, calm, isTall, slideIn } from '../lib/dom.js';
 import { fit } from '../art/draw.js';
+import { play, turnPage } from '../lib/sound.js';
 import { flows } from '../story/flow.js';
 
-const ROOMS = { door: '#F4502F', ask: '#FF9DBB', extra: '#FFC24A', read: '#0D0A0C', issue: '#F4502F' };
+const ROOMS = {
+  door: '#F4502F',
+  wait: '#16255E',
+  ask: '#FF9DBB',
+  extra: '#FFC24A',
+  read: '#0D0A0C',
+  issue: '#F4502F',
+};
 
 // squares fill the screen, starting from wherever you clicked
 async function squares(color, x, y, swap) {
@@ -34,11 +42,14 @@ export async function go(room, event) {
   const next = $('#' + room);
   const swap = () => {
     for (const name of Object.keys(ROOMS)) $('#' + name).hidden = name !== room;
+    document.documentElement.className = '';
     fit(next);
   };
+  if (room === 'extra') play('coat');
+  else turnPage();
   if (room === 'extra') await flows.coat({ swap });
   else await squares(ROOMS[room], event?.clientX || innerWidth / 2, event?.clientY || innerHeight / 2, swap);
-  if (room === 'issue' || room === 'read') return;
+  if (['issue', 'read', 'wait'].includes(room)) return;
   $$('h2, .pick, li, .r > .fig, form', next).forEach((el, i) =>
     animate(el, slideIn(0, 26), 300, SPRING, i * 35),
   );

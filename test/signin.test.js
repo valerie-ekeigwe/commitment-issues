@@ -67,7 +67,7 @@ test('picking repos signs you in on the same GitHub page', async () => {
   const a = reply();
   login({ url: '/api/login?repos', headers: {} }, a);
   const to = new URL(a.headers.Location);
-  assert.equal(to.pathname, '/apps/commitment-issues/installations/new');
+  assert.equal(to.pathname, '/apps/commitment-issues-2026/installations/new');
   let sentBody;
   globalThis.fetch = (_, { body }) => {
     sentBody = JSON.parse(body);

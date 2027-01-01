@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { callbackUrl, cookie, redirect, seal } from './_session.js';
 
-const APP = process.env.GITHUB_APP || 'commitment-issues';
+const APP = process.env.GITHUB_APP || 'commitment-issues-2026';
 
 // plain sign-in, or ?repos=1 to sign in and pick private repos on the same GitHub page
 export default function login(req, res) {

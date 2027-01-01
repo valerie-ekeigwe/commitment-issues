@@ -22,6 +22,9 @@
     "api/year.js": {
       "maxDuration": 60
     },
+    "api/public.js": {
+      "maxDuration": 60
+    },
     "api/promise.js": {
       "maxDuration": 30
     }

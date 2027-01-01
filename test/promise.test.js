@@ -1,0 +1,83 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { generateKeyPairSigner, getSignatureFromTransaction, lamports } from '@solana/kit';
+import { FailedTransactionMetadata, LiteSVM } from 'litesvm';
+import { signMemo } from '../api/_solana.js';
+import handler, { makePromise } from '../api/promise.js';
+import { checkPromise, fingerprint, packPromise, unpackPromise, validIds } from '../src/data/promises.js';
+
+const SIGNATURE = '5'.repeat(88);
+const quiet = { active: [], night: 0, message: undefined };
+const made = '2027-01-01T12:00:00.000Z';
+
+test('a promise lands on Solana and can be read back', async () => {
+  const svm = new LiteSVM();
+  const signer = await generateKeyPairSigner();
+  svm.airdrop(signer.address, lamports(1_000_000_000n));
+  let logs;
+  const promise = await makePromise({ login: 'valerie-ekeigwe', ids: ['gap', 'weekly'] }, async (memo) => {
+    const blockhash = { blockhash: svm.latestBlockhash(), lastValidBlockHeight: 1000n };
+    const tx = await signMemo(memo, signer, blockhash);
+    const result = svm.sendTransaction(tx);
+    assert.ok(!(result instanceof FailedTransactionMetadata), String(result));
+    logs = result.logs().join('\n');
+    return getSignatureFromTransaction(tx);
+  });
+  assert.ok(logs.includes(await fingerprint(promise)));
+  assert.ok(!logs.includes('valerie'));
+  assert.deepEqual(unpackPromise(packPromise(promise)), promise);
+});
+
+test('changing anything breaks the fingerprint', async () => {
+  const p = { login: 'me', ids: ['gap'], made, salt: 'a'.repeat(32) };
+  const real = await fingerprint(p);
+  for (const change of [
+    { login: 'you' },
+    { ids: ['rest'] },
+    { made: '2027-02-01T12:00:00.000Z' },
+    { salt: 'b'.repeat(32) },
+  ])
+    assert.notEqual(await fingerprint({ ...p, ...change }), real);
+});
+
+test('bad links are refused', () => {
+  const p = { login: 'me', ids: ['gap'], made, salt: 'a'.repeat(32), signature: SIGNATURE };
+  assert.ok(unpackPromise(packPromise(p)));
+  assert.equal(unpackPromise(packPromise({ ...p, login: '<img>' })), null);
+  assert.equal(unpackPromise(packPromise({ ...p, ids: ['constructor'] })), null);
+  assert.equal(unpackPromise('nonsense'), null);
+  assert.equal(validIds(['gap', 'gap']), false);
+});
+
+test('knows when you broke it', () => {
+  const now = Date.parse('2027-02-01T12:00:00Z');
+  const p = { ids: ['gap', 'weekly', 'finish'], made };
+  assert.deepEqual(
+    checkPromise(p, quiet, now).map((r) => r.kept),
+    [false, false, null],
+  );
+  const busy = { ...quiet, active: ['2027-01-03', '2027-01-10', '2027-01-17', '2027-01-24', '2027-01-31'] };
+  assert.deepEqual(
+    checkPromise(p, busy, now).map((r) => r.kept),
+    [true, true, null],
+  );
+});
+
+test('only takes promises from the site itself', async () => {
+  process.env.SITE_URL = 'https://x.test';
+  const res = {
+    setHeader() {},
+    status(c) {
+      this.code = c;
+      return this;
+    },
+    json() {},
+  };
+  await handler({ method: 'POST', headers: { origin: 'https://evil.test' }, body: {} }, res);
+  assert.equal(res.code, 403);
+  await handler(
+    { method: 'POST', headers: { origin: 'https://x.test' }, body: { login: 'me', ids: ['nope'] } },
+    res,
+  );
+  assert.equal(res.code, 400);
+});

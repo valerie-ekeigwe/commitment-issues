@@ -6,8 +6,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test",
-    "wallet": "node scripts/wallet.js"
+    "test": "node --test"
   },
   "dependencies": {
     "@solana-program/memo": "^0.16.0",

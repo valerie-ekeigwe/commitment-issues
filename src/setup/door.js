@@ -1,17 +1,20 @@
 import { $, $$, animate, popUp, wait } from '../lib/dom.js';
-import { play } from '../lib/sound.js';
 import { put } from '../art/draw.js';
 import { privateYear, publicYear } from '../data/github.js';
 import { VALERIES_THINGS, state } from '../state.js';
 import { ask } from './ask.js';
 
-const INSTALL = 'https://github.com/apps/commitment-issues/installations/new';
 const TRAIL = ['#FF9DBB', '#FFB38A', '#FFE9E2', '#D93C1C'];
 const WHY = {
   missing: "I can't find anyone on GitHub with that name.",
   busy: 'Too many people are looking right now. Try again in a minute.',
   offline: "GitHub didn't answer. Try again in a minute.",
   signin: 'Your sign-in expired. Try again.',
+};
+
+const SIGN_IN = {
+  '#signin-failed': "The GitHub sign-in didn't finish. Try again.",
+  '#signin-off': "GitHub sign-in isn't ready yet. You can still type a username.",
 };
 
 const wall = $('.wall');
@@ -45,7 +48,6 @@ function followPointer(e) {
 
 function complain(text) {
   $('#say').textContent = text;
-  play('click', 0.7, 0.5);
   const shake = [0, -9, 9, -6, 4, 0].map((x) => ({ transform: `translateX(${x}px)` }));
   animate($('#lookup'), shake, 300);
 }
@@ -68,7 +70,7 @@ async function lookUp(e) {
     return complain("That doesn't look like a GitHub username. They only use letters, numbers and dashes.");
 
   button.disabled = true;
-  $('#say').textContent = `Looking up ${login}.`;
+  $('#say').textContent = `Reading ${login}'s year. Big accounts can take half a minute.`;
   try {
     if (login.toLowerCase() === MINE) return await openMine();
     const data = await publicYear(login);
@@ -99,22 +101,16 @@ async function typeTitle() {
 // where GitHub sends you back to
 async function comeBack(from) {
   history.replaceState(null, '', '/');
-  if (from === '#signin-failed') complain("The GitHub sign-in didn't finish. Try again.");
-  if (from === '#pick-repos') {
-    complain("You're signed in. Now choose your private repos on GitHub, then sign in one more time.");
-    const link = Object.assign(document.createElement('a'), {
-      href: INSTALL,
-      textContent: 'Choose repos on GitHub',
-      className: 'line',
-    });
-    $('#say').append(' ', link);
+  if (SIGN_IN[from]) return complain(SIGN_IN[from]);
+  if (from !== '#mine') return;
+  $('#say').textContent = 'Reading your year. This can take half a minute if you commit a lot.';
+  try {
+    const data = await privateYear();
+    if (!data.commits.length) return complain(`${data.login} has no commits in 2026.`);
+    meet(data, { signedIn: true });
+  } catch (error) {
+    complain(WHY[error.message] || WHY.offline);
   }
-  if (from === '#mine')
-    try {
-      meet(await privateYear(), { signedIn: true, includePrivate: true });
-    } catch (error) {
-      complain(WHY[error.message] || WHY.offline);
-    }
 }
 
 export function openDoor() {

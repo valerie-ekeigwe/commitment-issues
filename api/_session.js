@@ -1,10 +1,19 @@
-import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto';
+import { createCipheriv, createDecipheriv, hkdfSync, randomBytes } from 'node:crypto';
 
-const key = () => createHash('sha256').update(process.env.SESSION_SECRET).digest();
+// one secret on the server, a different key made from it for each job
+export function keyFor(job) {
+  if (!process.env.GITHUB_CLIENT_SECRET) throw new Error('GITHUB_CLIENT_SECRET is missing');
+  return Buffer.from(hkdfSync('sha256', process.env.GITHUB_CLIENT_SECRET, '', job, 32));
+}
+
+export function siteUrl() {
+  const { SITE_URL, VERCEL_PROJECT_PRODUCTION_URL: live } = process.env;
+  return SITE_URL || (live ? `https://${live}` : 'http://localhost:3000');
+}
 
 export function seal(value) {
   const iv = randomBytes(12);
-  const c = createCipheriv('aes-256-gcm', key(), iv);
+  const c = createCipheriv('aes-256-gcm', keyFor('cookie'), iv);
   const body = Buffer.concat([c.update(JSON.stringify(value), 'utf8'), c.final()]);
   return Buffer.concat([iv, c.getAuthTag(), body]).toString('base64url');
 }
@@ -12,7 +21,7 @@ export function seal(value) {
 export function open(sealed) {
   try {
     const raw = Buffer.from(sealed, 'base64url');
-    const d = createDecipheriv('aes-256-gcm', key(), raw.subarray(0, 12));
+    const d = createDecipheriv('aes-256-gcm', keyFor('cookie'), raw.subarray(0, 12), { authTagLength: 16 });
     d.setAuthTag(raw.subarray(12, 28));
     return JSON.parse(Buffer.concat([d.update(raw.subarray(28)), d.final()]).toString('utf8'));
   } catch {
@@ -28,7 +37,7 @@ export function readCookie(req, name) {
   return found ? open(found.slice(name.length + 1)) : null;
 }
 
-export const callbackUrl = () => `${process.env.SITE_URL}/api/callback`;
+export const callbackUrl = () => `${siteUrl()}/api/callback`;
 
 export function redirect(res, to, cookies = []) {
   res.setHeader('Set-Cookie', cookies);

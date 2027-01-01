@@ -67,8 +67,14 @@
 #lookup input::placeholder {
   color: #14100f8f;
 }
+#signin {
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  margin-top: calc(var(--u) * 1);
+}
 #say {
-  margin-top: calc(var(--u) * 1.6);
+  margin-top: calc(var(--u) * 0.6);
   max-width: calc(var(--u) * 60);
   min-height: 2.6em;
 }

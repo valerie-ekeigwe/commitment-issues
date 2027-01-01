@@ -1,4 +1,5 @@
 import { $, $$, animate, calm, later, popUp, wait } from '../../lib/dom.js';
+import { play } from '../../lib/sound.js';
 import { esc, many, times } from '../../lib/words.js';
 import { figure } from '../../art/draw.js';
 import { coatHtml } from '../../art/coat.js';
@@ -41,6 +42,7 @@ export function reveal(year) {
   const openCoat = async (el) => {
     if (open) return;
     open = true;
+    play('coat');
     $('.closed p', el).remove();
     $$('.btn', el).forEach((b) => b.remove());
     showHim(el);
@@ -72,6 +74,7 @@ export function reveal(year) {
     const undo = () => {
       if (b.disabled) return;
       b.disabled = true;
+      play('button', 0.6);
       b.animate(
         [
           { transform: 'none' },

@@ -1,4 +1,5 @@
 import { $, $$, asLanded, calm, isTall } from '../lib/dom.js';
+import { turnPage } from '../lib/sound.js';
 import { ART } from '../art/characters.js';
 import { fit } from '../art/draw.js';
 import { between, flows, hurry } from './flow.js';
@@ -48,6 +49,7 @@ async function step(by) {
   if (!pages[to]) return;
   if (by > 0 && pages[at].hold?.($('#pages').lastElementChild)) return;
   moving = true;
+  turnPage();
   const from = pages[at].key;
   const old = $('#pages').lastElementChild;
   old.style.zIndex = 4;

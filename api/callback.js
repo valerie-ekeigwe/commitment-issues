@@ -1,6 +1,6 @@
 import { packPromise } from '../src/data/promises.js';
 import { makePromise } from './promise.js';
-import { callbackUrl, cookie, readCookie, redirect, seal } from './_session.js';
+import { callbackUrl, cancel, cookie, readCookie, redirect, seal } from './_session.js';
 
 const DAY = 86400;
 
@@ -49,6 +49,7 @@ export default async function callback(req, res) {
     if (!token) return failed();
     const login = await whoIs(token);
     const me = cookie('ci_me', seal({ login, until: Date.now() + DAY * 1000 }), DAY);
+    if (saved.promise) await cancel(token);
     if (saved.promise) return redirect(res, await keepWord(saved.promise, login), [clear, me]);
     redirect(res, '/#mine', [clear, me, cookie('ci_session', seal({ token, until: Date.now() + 6e5 }), 600)]);
   } catch (error) {

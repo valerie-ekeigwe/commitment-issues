@@ -28,7 +28,7 @@ Only the fingerprint goes on chain, so your name and your promise stay off it. Y
 
 There is no database. Public years come from a token that can only see public repos, and Vercel keeps each answer for a day. If that token runs out, your browser asks GitHub itself.
 
-For private repos you sign in on GitHub and pick which ones it can read. The sign-in sits in an encrypted cookie for ten minutes at most and is deleted as soon as your year is read. That part only ever asks GitHub about whoever signed in, so nobody can open someone else's.
+For private repos you sign in on GitHub and pick which ones it can read. The sign-in sits in an encrypted cookie for ten minutes at most and is deleted as soon as your year is read, and GitHub is told to cancel it. That part only ever asks GitHub about whoever signed in, so nobody can open someone else's.
 
 The sounds are real paper and cloth, recorded by [Kenney](https://kenney.nl) and people on OpenGameArt and given away for free (CC0).
 

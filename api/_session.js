@@ -45,3 +45,22 @@ export function redirect(res, to, cookies = []) {
   res.writeHead(302, { Location: to });
   res.end();
 }
+
+// cancels someone's GitHub token once we're done with it, so it's no use to anyone
+export async function cancel(token) {
+  const { GITHUB_CLIENT_ID: id, GITHUB_CLIENT_SECRET: secret } = process.env;
+  try {
+    const res = await fetch(`https://api.github.com/applications/${id}/token`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Basic ${Buffer.from(`${id}:${secret}`).toString('base64')}`,
+        Accept: 'application/vnd.github+json',
+        'User-Agent': 'commitment-issues',
+      },
+      body: JSON.stringify({ access_token: token }),
+    });
+    if (!res.ok) console.error('token not cancelled:', res.status);
+  } catch (error) {
+    console.error('token not cancelled:', error.message);
+  }
+}

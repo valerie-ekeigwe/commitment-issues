@@ -137,7 +137,12 @@ const page = (nodes, next = false) => ({
 // a small GitHub that answers the two kinds of question we ask
 function fakeGitHub(own, others, answer) {
   const asked = [];
-  globalThis.fetch = (_, { body, headers }) => {
+  asked.cancelled = [];
+  globalThis.fetch = (url, { body, headers, method }) => {
+    if (method === 'DELETE') {
+      asked.cancelled.push(JSON.parse(body).access_token);
+      return json({});
+    }
     const q = { ...JSON.parse(body), token: headers.Authorization };
     asked.push(q);
     if (q.variables.repo) return json({ data: { node: answer(q.variables, q.query) } });
@@ -170,6 +175,7 @@ test('your own year only asks about you, and counts a commit once', async () => 
   assert.equal(r.body.commits.length, 2);
   assert.ok(asked[0].query.includes('viewer') && !asked[0].query.includes('user(login'));
   assert.equal(asked[1].variables.me, 'ME');
+  assert.deepEqual(asked.cancelled, ['t']);
   assert.ok(asked.every((q) => q.token === 'Bearer t'));
 });
 

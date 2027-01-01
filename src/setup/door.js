@@ -1,7 +1,7 @@
 import { $, $$, animate, popUp, wait } from '../lib/dom.js';
 import { put } from '../art/draw.js';
 import { privateYear, publicYear } from '../data/github.js';
-import { VALERIES_ALIBI, VALERIES_THINGS, state } from '../state.js';
+import { VALERIES_ALIBI, VALERIES_LINKEDIN, VALERIES_THINGS, state } from '../state.js';
 import { ask } from './ask.js';
 import { go } from './travel.js';
 import { startWaiting } from './waiting.js';
@@ -57,7 +57,7 @@ function complain(text) {
 }
 
 function meet(data, more) {
-  Object.assign(state, { data, demo: false, signedIn: false, things: [], alibi: null }, more);
+  Object.assign(state, { data, demo: false, signedIn: false, things: [], alibi: null, linkedin: null }, more);
   $('#say').textContent = '';
   ask();
 }
@@ -102,7 +102,12 @@ async function read(login, getYear, empty) {
 const MINE = 'valerie-ekeigwe';
 async function openMine() {
   const data = await fetch('demo/valerie.json').then((r) => r.json());
-  meet(data, { demo: true, alibi: VALERIES_ALIBI, things: VALERIES_THINGS.map((t) => ({ ...t })) });
+  meet(data, {
+    demo: true,
+    alibi: VALERIES_ALIBI,
+    linkedin: VALERIES_LINKEDIN,
+    things: VALERIES_THINGS.map((t) => ({ ...t })),
+  });
 }
 
 async function typeTitle() {

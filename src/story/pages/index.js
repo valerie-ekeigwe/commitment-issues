@@ -4,6 +4,7 @@ import { cover } from './cover.js';
 import { calendar } from './calendar.js';
 import { gap } from './gap.js';
 import { alibi } from './alibi.js';
+import { onread } from './onread.js';
 import { projects } from './projects.js';
 import { spotlights } from './spotlights.js';
 import { languages } from './languages.js';
@@ -33,6 +34,7 @@ const ORDER = [
   calendar,
   gap,
   alibi,
+  onread,
   projects,
   spotlights,
   languages,
@@ -72,7 +74,7 @@ const CUT_FIRST = [
   'crowd',
   'parents',
 ];
-const MOST = 24;
+const MOST = 25;
 
 export function makePages() {
   const pages = ORDER.flatMap((page) => page(state.year, isTall()) || []);

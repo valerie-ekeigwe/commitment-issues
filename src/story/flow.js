@@ -451,6 +451,7 @@ const INTO = {
   share: 'card',
   type: 'drag',
   alibi: 'blinds',
+  onread: 'iris',
   ick: 'strips',
   couples: 'heart',
   bombshell: 'door',

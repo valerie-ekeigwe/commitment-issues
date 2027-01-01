@@ -10,7 +10,7 @@ Type your GitHub name and find out what you did in 2026, and when you disappeare
 
 It turns your commits into a story you tap through. You find out your attachment style, your GitHub's age and which project still misses you, then you get your open issues for 2027. Things you built that never made it to GitHub can go in too.
 
-If you were gone for a month or more, it asks where you were. Mine came from my LinkedIn. GitHub says I did nothing from June to November, and I actually had three jobs and a club to run.
+If you were gone for a month or more, it asks where you were. Mine came from my LinkedIn. GitHub says I did nothing from June to November, and I actually had three jobs and a club to run. I also posted there once all year, so that got its own screen.
 
 ## The Solana part
 

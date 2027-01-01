@@ -30,13 +30,13 @@ const history = (lines) => `query($repo: ID!, $me: ID!, $after: String, $size: I
     defaultBranchRef { target { ... on Commit {
       history(first: $size, after: $after, author: {id: $me}, since: "${SINCE}", until: "${UNTIL}") {
         pageInfo { hasNextPage endCursor }
-        nodes { oid authoredDate messageHeadline ${lines} }
+        nodes { oid authoredDate committedDate messageHeadline ${lines} }
       }
     } } }
     refs(refPrefix: "refs/heads/", first: 10) @include(if: $branches) {
       nodes { name target { ... on Commit {
         history(first: 30, author: {id: $me}, since: "${SINCE}", until: "${UNTIL}") {
-          nodes { oid authoredDate messageHeadline ${lines} }
+          nodes { oid authoredDate committedDate messageHeadline ${lines} }
         }
       } } }
     }
@@ -112,7 +112,8 @@ export async function collect(token, login) {
       }
       try {
         const { commits: mine, cutShort } = await readRepo(token, r, me, stopAt);
-        const fresh = mine.filter((c) => !commits.has(c.oid));
+        // GitHub searches by when a commit was last changed, so old rebased ones come back too
+        const fresh = mine.filter((c) => !commits.has(c.oid) && c.authoredDate >= SINCE);
         if (!fresh.length) continue;
         for (const c of fresh)
           commits.set(c.oid, [
@@ -124,7 +125,7 @@ export async function collect(token, login) {
           ]);
         if (cutShort) {
           partial = true;
-          const oldest = mine.map((c) => c.authoredDate).sort()[0];
+          const oldest = mine.map((c) => c.committedDate).sort()[0];
           if (oldest > readFrom) readFrom = oldest;
         }
         repos[r.nameWithOwner] = {

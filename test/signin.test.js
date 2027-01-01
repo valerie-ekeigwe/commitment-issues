@@ -103,6 +103,7 @@ const repo = (name, more) => ({
 const commit = (oid, at = '2026-02-01T10:00:00Z') => ({
   oid,
   authoredDate: at,
+  committedDate: at,
   additions: 2,
   deletions: 1,
   messageHeadline: 'hi',
@@ -154,12 +155,13 @@ test('anyone else only gets public repos, kept for a day', async () => {
   const asked = fakeGitHub(
     [repo('me/r'), repo('me/secret', { isPrivate: true })],
     [repo('them/big')],
-    ({ repo: id }) => page([commit(id)]),
+    ({ repo: id }) => page([commit(id), commit(`${id} old`, '2022-07-09T03:35:18Z')]),
   );
   const r = reply();
   await publicYear({ url: '/api/public?login=me', headers: {} }, r);
   assert.deepEqual(Object.keys(r.body.repos).sort(), ['me/r', 'them/big']);
   assert.equal(r.body.repos['them/big'].mine, false);
+  assert.equal(r.body.commits.length, 2);
   assert.match(r.headers['Cache-Control'], /s-maxage=86400/);
   assert.ok(asked.every((q) => q.token === 'Bearer public'));
   assert.match(asked[0].query, /privacy: PUBLIC/);

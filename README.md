@@ -10,7 +10,7 @@ Anyone can make a New Year's promise. The problem is that by March you can prete
 
 When you promise to close an issue, the site writes a fingerprint of that promise to Solana with the date. Your link opens a page that reads the fingerprint straight from Solana, checks it still matches, then reads your 2027 commits and tells you if you kept it. I can't change it and neither can you.
 
-Only the fingerprint goes on chain, so your name and your promise stay off it. There is no wallet to connect and nothing to pay. It runs on devnet, which gets reset now and then, so a real launch would move to mainnet.
+Only the fingerprint goes on chain, so your name and your promise stay off it. You sign in with GitHub first, so nobody can promise for you. There is no wallet to connect and nothing to pay. It runs on devnet, which gets reset now and then, so a real launch would move to mainnet.
 
 ## Where things are
 
@@ -29,6 +29,8 @@ Only the fingerprint goes on chain, so your name and your promise stay off it. T
 There is no database. Public years come from a token that can only see public repos, and Vercel keeps each answer for a day. If that token runs out, your browser asks GitHub itself.
 
 For private repos you sign in on GitHub and pick which ones it can read. The sign-in sits in an encrypted cookie for ten minutes at most and is deleted as soon as your year is read. That part only ever asks GitHub about whoever signed in, so nobody can open someone else's.
+
+The sounds are real paper and cloth, recorded by [Kenney](https://kenney.nl) and people on OpenGameArt and given away for free (CC0).
 
 ## Run it
 

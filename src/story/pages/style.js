@@ -1,6 +1,5 @@
 import { $, $$, animate, slideIn } from '../../lib/dom.js';
-import { play } from '../../lib/sound.js';
-import { day, esc } from '../../lib/words.js';
+import { day, esc, many } from '../../lib/words.js';
 import { figure } from '../../art/draw.js';
 import { attachment } from '../../data/love.js';
 
@@ -12,7 +11,8 @@ function evidence(year, a) {
     both: `${clung} ${left}`,
     avoidant: left,
     anxious: clung,
-    secure: `Your longest break all year was ${year.gap.days} days.`,
+    quiet: `You committed on ${many(year.active.length, 'day')} all year.`,
+    secure: `Your longest break all year was ${many(year.gap.days, 'day')}.`,
   }[a.kind];
 }
 
@@ -36,7 +36,6 @@ export function style(year) {
         <div class="fig">${figure('front')}</div>
       </div>`,
     enter(el) {
-      play('c2', 0.5);
       animate($('.big', el), [{ transform: 'scale(1.2)' }, { transform: 'none' }], 260);
       $$('.sum, .flags li', el).forEach((e, i) => animate(e, slideIn(0, 24), 300, 'ease-out', 250 + i * 160));
     },

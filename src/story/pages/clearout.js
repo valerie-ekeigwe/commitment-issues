@@ -1,5 +1,4 @@
-import { $, $$, calm, countUp, later } from '../../lib/dom.js';
-import { play } from '../../lib/sound.js';
+import { $, $$, calm, countUp } from '../../lib/dom.js';
 import { day, esc, number, scatter, times } from '../../lib/words.js';
 
 const COLORS = ['#F4502F', '#3A52EE', '#14100F', '#12946B'];
@@ -30,7 +29,6 @@ export function clearout(year, tall) {
       </div>`,
     enter(el) {
       countUp(el);
-      play('whoosh', 0.5, 1.4);
       const feed = { duration: calm ? 1 : 1700, fill: 'both', easing: 'linear' };
       $('.paper', el).animate([{ transform: 'none' }, { transform: 'translateY(104%)' }], feed);
       $$('.strips i', el).forEach((strip, i) => {
@@ -48,7 +46,6 @@ export function clearout(year, tall) {
           },
         );
       });
-      for (let i = 0; i < 9; i++) later(() => play('click', 0.35, 0.5 + i * 0.03), i * 170);
     },
   };
 }

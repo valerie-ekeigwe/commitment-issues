@@ -1,6 +1,5 @@
-import { $$, SPRING, animate, later, slideIn } from '../../lib/dom.js';
-import { play } from '../../lib/sound.js';
-import { esc, many, times } from '../../lib/words.js';
+import { $$, SPRING, animate, slideIn } from '../../lib/dom.js';
+import { esc, many, short, times } from '../../lib/words.js';
 import { figure } from '../../art/draw.js';
 
 const COLORS = [
@@ -16,8 +15,8 @@ const COLORS = [
 ];
 const INK = '#14100F';
 const TRUNK = 16;
-const WIDE = { w: 560, h: 470, row: 46, gap: 96, reach: 190, name: 24, gapName: 30 };
-const NARROW = { w: 354, h: 550, row: 52, gap: 120, reach: 104, name: 21, gapName: 26 };
+const WIDE = { w: 560, h: 470, row: 46, gap: 96, reach: 190, name: 24, gapName: 30, fits: 24 };
+const NARROW = { w: 354, h: 550, row: 52, gap: 120, reach: 104, name: 21, gapName: 26, fits: 15 };
 
 function branch(p, y, color, size) {
   const n = p.commits.length;
@@ -29,7 +28,7 @@ function branch(p, y, color, size) {
     <g class="bn">
       <path d="M${TRUNK} ${y - 20} C${TRUNK} ${y} ${TRUNK + 10} ${y} ${x} ${y} L${x + length} ${y}" fill="none" stroke="${color}" stroke-width="7"></path>
       ${times(dots, (i) => `<circle cx="${spot(i)}" cy="${y}" r="${n > 9 ? 5 : 7}" fill="${color}"></circle>`)}
-      <text x="${x + length + 16}" y="${y + 8}" font-size="${size.name}">${esc(p.name)}</text>
+      <text x="${x + length + 16}" y="${y + 8}" font-size="${size.name}">${esc(short(p.name, size.fits))}</text>
     </g>`;
 }
 
@@ -73,7 +72,6 @@ export function branches(year, tall) {
       $$('.bn', el).forEach((b, i) => {
         const wait = 250 + i * 130 + (after > 0 && i >= after ? 350 : 0);
         animate(b, slideIn(-40, 0), 320, SPRING, wait);
-        later(() => play('click', 0.5, 0.8 + i * 0.06), wait + 30);
       });
     },
   };

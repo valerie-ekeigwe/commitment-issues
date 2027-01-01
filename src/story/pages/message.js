@@ -1,6 +1,5 @@
 import { $, animate, wait } from '../../lib/dom.js';
-import { play } from '../../lib/sound.js';
-import { clock, day, esc } from '../../lib/words.js';
+import { clock, day, esc, number } from '../../lib/words.js';
 import { fit } from '../../art/draw.js';
 import { ART } from '../../art/characters.js';
 
@@ -30,13 +29,11 @@ export function message(year) {
         for (const [i, c] of uses.entries()) {
           if (!el.isConnected) return;
           said.innerHTML = `<p class="quote" style="color:${COLORS[i % COLORS.length]}">${esc(text)}</p><p>${when(c)}</p>`;
-          play('click', 0.7, 0.7 + i * 0.05);
           await wait(i < 2 ? 420 : Math.max(95, 300 - i * 24));
         }
       if (!el.isConnected) return;
-      said.innerHTML = `<p class="quote final" aria-label="${esc(text)}">${withEyes(text)}</p><p>${repeated ? `You used this message ${count} times.${alsoLast}` : when(last)}</p>`;
+      said.innerHTML = `<p class="quote final" aria-label="${esc(text)}">${withEyes(text)}</p><p>${repeated ? `You used this message ${number(count)} times.${alsoLast}` : when(last)}</p>`;
       fit(said);
-      play('c2', 0.5);
       animate(said.firstChild, [{ transform: 'scale(1.15)' }, { transform: 'none' }], 240);
     },
   };

@@ -1302,3 +1302,23 @@
     top: calc(var(--u) * 24);
   }
 }
+.pl h2.long {
+  font-size: calc(var(--u) * 4.8) !important;
+}
+.list b,
+.list span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-aspect-ratio: 1/1) {
+  .pl h2.long {
+    font-size: calc(var(--u) * 3.9) !important;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .num.long {
+    font-size: calc(var(--u) * 6.4);
+  }
+}

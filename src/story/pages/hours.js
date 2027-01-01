@@ -1,5 +1,4 @@
-import { $$, animate, later } from '../../lib/dom.js';
-import { play } from '../../lib/sound.js';
+import { $$, animate } from '../../lib/dom.js';
 import { clock, day, many } from '../../lib/words.js';
 import { figure } from '../../art/draw.js';
 
@@ -31,7 +30,6 @@ export function hours(year) {
         { transform: 'none' },
       ];
       $$('.hours i', el).forEach((i, n) => animate(i, grow, 380, 'ease-out', 180 + n * 28));
-      for (let i = 0; i < 6; i++) later(() => play('pop', 0.25, 0.7 + i * 0.12), 200 + i * 110);
     },
   };
 }

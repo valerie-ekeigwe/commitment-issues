@@ -51,6 +51,7 @@ const STYLES = {
   both: { name: 'Anxious avoidant', red: 'Goes quiet without saying anything', green: 'Always comes back' },
   avoidant: { name: 'Avoidant', red: 'Goes quiet without saying anything', green: 'Gives you space' },
   anxious: { name: 'Anxious', red: 'Sends ten updates in a row', green: 'You always know where they are' },
+  quiet: { name: 'Avoidant', red: 'Never texts first', green: 'Very low maintenance' },
   secure: { name: 'Secure', red: 'Makes everyone else look bad', green: 'Shows up every week' },
 };
 
@@ -59,7 +60,16 @@ export function attachment(year) {
   const most = year.days[clingy].length;
   const leaves = year.gap.days >= 45;
   const clings = most >= 12;
-  const kind = leaves && clings ? 'both' : leaves ? 'avoidant' : clings ? 'anxious' : 'secure';
+  const kind =
+    leaves && clings
+      ? 'both'
+      : leaves
+        ? 'avoidant'
+        : clings
+          ? 'anxious'
+          : year.active.length < 20
+            ? 'quiet'
+            : 'secure';
   return { kind, ...STYLES[kind], clingy, most };
 }
 

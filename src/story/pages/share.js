@@ -1,5 +1,4 @@
 import { $, SPRING, animate } from '../../lib/dom.js';
-import { play } from '../../lib/sound.js';
 import { drawCard } from '../../art/card.js';
 import { ART } from '../../art/characters.js';
 import { attachment, githubAge } from '../../data/love.js';
@@ -56,7 +55,6 @@ export function share(year) {
       $('.size', el).onclick = (e) => {
         story = !story;
         e.target.textContent = story ? 'Show LinkedIn size' : 'Show story size';
-        play('click');
         draw();
       };
       $('.again', el).onclick = (e) => go('door', e);

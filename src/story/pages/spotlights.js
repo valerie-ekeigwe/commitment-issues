@@ -1,5 +1,4 @@
-import { $$, animate, later, slideIn } from '../../lib/dom.js';
-import { play } from '../../lib/sound.js';
+import { $$, animate, slideIn } from '../../lib/dom.js';
 import { projectView } from '../project.js';
 
 const COLORS = ['#A9D3FF', '#FF9DBB', '#5CC7A3'];
@@ -40,7 +39,6 @@ export const spotlights = (year) =>
     enter(el) {
       $$('.gl li', el).forEach((li, n) => {
         animate(li, slideIn(60, 0), 240, 'ease-out', 200 + n * 60);
-        if (n % 2) later(() => play('click', 0.35, 0.9 + n * 0.03), 220 + n * 60);
       });
       $$('.pt li', el).forEach((li, n) => animate(li, slideIn(0, 24), 280, 'ease-out', 350 + n * 120));
     },

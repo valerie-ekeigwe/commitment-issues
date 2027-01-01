@@ -1,5 +1,4 @@
 import { $, animate, calm } from '../../lib/dom.js';
-import { play } from '../../lib/sound.js';
 import { day } from '../../lib/words.js';
 import { ART } from '../../art/characters.js';
 import { windowAt, windowHtml } from '../../art/window.js';
@@ -26,7 +25,6 @@ export function gap(year, tall) {
       let yours = false;
 
       const wakeUp = () => {
-        play('pop', 0.7, 0.8);
         const wobble = [0, -5, 4, -2, 0].map((a) => ({ transform: `rotate(${a}deg)` }));
         animate($('.hung', el), wobble, 380, 'linear');
         $('.ey', face).animate(
@@ -42,7 +40,6 @@ export function gap(year, tall) {
         shown = n;
         bar.value = n;
         $('.when', el).innerHTML = `${day(date)}<br>Day ${n}`;
-        if (n % 7 === 0) play('click', 0.18, 0.8 + t * 0.6);
         if (home === (n === days)) return;
         home = !home;
         face.style.opacity = home ? 1 : 0;

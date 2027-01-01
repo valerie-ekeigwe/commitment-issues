@@ -1,6 +1,5 @@
 import { $, $$, animate, slideIn } from '../../lib/dom.js';
-import { play } from '../../lib/sound.js';
-import { esc, many } from '../../lib/words.js';
+import { esc, many, number } from '../../lib/words.js';
 import { figure } from '../../art/draw.js';
 import { explorer } from '../../data/chain.js';
 import { packPromise } from '../../data/promises.js';
@@ -37,12 +36,12 @@ function findIssues(year) {
     count > 2 && [
       'words',
       `You keep writing "${esc(text.slice(0, 24))}"`,
-      `You used it ${count} times. Say what you changed.`,
+      `You used it ${number(count)} times. Say what you changed.`,
     ],
     year.night && [
       'night',
       'You commit after midnight',
-      `You did it ${year.night} times last year. Go to bed.`,
+      `You did it ${many(year.night, 'time')} last year. Go to bed.`,
     ],
   ].filter(Boolean);
   return all.length ? all.slice(0, 3) : [['rest', "I couldn't find any issues", 'Take a day off.']];
@@ -85,7 +84,6 @@ export function issues(year) {
         animate(b, slideIn(0, 40), 300, 'ease-out', 150 + i * 110);
         b.onclick = () => {
           b.ariaPressed = b.ariaPressed !== 'true';
-          play(b.ariaPressed === 'true' ? `c${i}` : 'click');
           seal.disabled = !chosen().length;
         };
       });
@@ -96,8 +94,6 @@ export function issues(year) {
         note.textContent = 'Saving your promise to Solana.';
         try {
           const promise = await lockIn(chosen());
-          play('c2');
-          play('thud', 0.8);
           seal.textContent = 'Saved';
           note.innerHTML = `Keep <a href="promise.html#${packPromise(promise)}">this link</a> so you can check how you're doing later. You can also <a href="${explorer(promise.signature)}" target="_blank" rel="noopener">see it on Solana</a>.`;
         } catch (error) {

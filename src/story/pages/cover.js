@@ -1,5 +1,5 @@
 import { $, animate, popUp } from '../../lib/dom.js';
-import { esc, many } from '../../lib/words.js';
+import { esc, many, number } from '../../lib/words.js';
 import { figure } from '../../art/draw.js';
 import { kept, state } from '../../state.js';
 
@@ -17,7 +17,7 @@ export function cover(year) {
           <p class="big">"${name} has<br>commitment<br>issues"</p>
           <p class="sum">The 2026 issue<br>
             ${many(year.commits.length, 'commit')}, ${many(year.projects.length, 'project')}${extras ? `, ${many(extras, 'thing')} not on GitHub` : ''}
-            ${state.data.partial ? '<br>From your latest 500 commits' : ''}</p>
+            ${state.data.partial ? `<br>From your latest ${number(year.commits.length)} commits` : ''}</p>
         </div>
         <div class="fig">${figure('shh')}</div>
       </div>`,

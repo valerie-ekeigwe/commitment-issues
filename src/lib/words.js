@@ -1,6 +1,7 @@
 const SAFE = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 
 export const esc = (text) => text.replace(/[&<>"]/g, (c) => SAFE[c]);
+export const short = (text, most) => (text.length > most ? text.slice(0, most - 1).trim() + '…' : text);
 export const number = (n) => n.toLocaleString('en-CA');
 export const many = (n, word) => `${number(n)} ${word}${n === 1 ? '' : 's'}`;
 

@@ -1,5 +1,4 @@
-import { $$, animate, later, slideIn } from '../../lib/dom.js';
-import { play } from '../../lib/sound.js';
+import { $$, animate, slideIn } from '../../lib/dom.js';
 import { esc, many, number } from '../../lib/words.js';
 import { openDetail } from '../project.js';
 
@@ -25,7 +24,6 @@ export function projects(year) {
         animate(b, slideIn(-50, 0), 260, 'ease-out', 120 + i * 55);
         b.onclick = () => openDetail(shown[b.dataset.i], b);
       });
-      later(() => play('thud', 0.3), 200);
     },
   };
 }

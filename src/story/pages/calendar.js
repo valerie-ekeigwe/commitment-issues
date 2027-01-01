@@ -1,5 +1,4 @@
-import { $, $$, animate, later } from '../../lib/dom.js';
-import { play } from '../../lib/sound.js';
+import { $, $$, animate } from '../../lib/dom.js';
 import { day, esc, many } from '../../lib/words.js';
 
 const FIRST = new Date('2026-01-01T12:00:00Z');
@@ -41,8 +40,10 @@ export function calendar(year, tall) {
       <div class="grids">${grids}</div>
       <p class="day" aria-live="polite">${describe(year, busiest)}</p>`,
     enter(el) {
-      $$('[data-date]', el).forEach((b, i) => {
-        const wave = Math.min(i * 170, 3000);
+      const days = $$('[data-date]', el);
+      const step = Math.min(170, 2200 / days.length);
+      days.forEach((b, i) => {
+        const wave = i * step;
         animate(
           b,
           [{ transform: 'scale(0)' }, { transform: 'scale(3)', offset: 0.5 }, { transform: 'none' }],
@@ -50,10 +51,8 @@ export function calendar(year, tall) {
           'ease-out',
           350 + wave,
         );
-        if (i < 24) later(() => play('pop', 0.35, 0.8 + i * 0.1), 420 + wave);
         const tell = () => {
           $('.day', el).innerHTML = describe(year, b.dataset.date);
-          play('click', 0.3, 1.2);
         };
         b.onpointerenter = b.onfocus = b.onclick = tell;
       });

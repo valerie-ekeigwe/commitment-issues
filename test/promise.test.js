@@ -1,8 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { generateKeyPairSigner, getSignatureFromTransaction, lamports } from '@solana/kit';
+import {
+  createKeyPairSignerFromPrivateKeyBytes,
+  generateKeyPairSigner,
+  getSignatureFromTransaction,
+  lamports,
+} from '@solana/kit';
 import { FailedTransactionMetadata, LiteSVM } from 'litesvm';
 import { signMemo } from '../api/_solana.js';
+import { keyFor } from '../api/_session.js';
 import handler, { makePromise } from '../api/promise.js';
 import { checkPromise, fingerprint, packPromise, unpackPromise, validIds } from '../src/data/promises.js';
 
@@ -61,6 +67,14 @@ test('knows when you broke it', () => {
     checkPromise(p, busy, now).map((r) => r.kept),
     [true, true, null],
   );
+});
+
+test('the test wallet is always the same one', async () => {
+  process.env.GITHUB_CLIENT_SECRET = 'shh';
+  const a = await createKeyPairSignerFromPrivateKeyBytes(new Uint8Array(keyFor('solana devnet wallet')));
+  const b = await createKeyPairSignerFromPrivateKeyBytes(new Uint8Array(keyFor('solana devnet wallet')));
+  assert.equal(a.address, b.address);
+  assert.notDeepEqual(keyFor('cookie'), keyFor('solana devnet wallet'));
 });
 
 test('only takes promises from the site itself', async () => {

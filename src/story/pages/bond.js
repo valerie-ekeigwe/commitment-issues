@@ -1,5 +1,4 @@
-import { $, animate, countUp, later } from '../../lib/dom.js';
-import { play } from '../../lib/sound.js';
+import { $, animate, countUp } from '../../lib/dom.js';
 import { esc, number, scatter, times } from '../../lib/words.js';
 import { figure } from '../../art/draw.js';
 
@@ -40,8 +39,6 @@ export function bond(year) {
       countUp(el);
       animate($('.two > .fig', el), walkIn(-60), 460);
       animate($('.two > :last-child', el), walkIn(60), 460, 'ease-out', 420);
-      later(() => play('pop', 0.5), 400);
-      later(() => play('thud', 0.5), 820);
     },
   };
 }

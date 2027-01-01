@@ -1,5 +1,4 @@
-import { $$, animate, later } from '../../lib/dom.js';
-import { play } from '../../lib/sound.js';
+import { $$, animate } from '../../lib/dom.js';
 import { esc } from '../../lib/words.js';
 
 const COLORS = ['#F4502F', '#FF9DBB', '#FFC24A', '#A9D3FF', '#FFE9E2'];
@@ -27,7 +26,6 @@ export function languages(year) {
       ];
       $$('.lg i', el).forEach((i, n) => {
         animate(i, grow, 480, 'ease-out', 200 + n * 130);
-        later(() => play('c0', 0.4, 1 - n * 0.1), 250 + n * 130);
       });
     },
   };

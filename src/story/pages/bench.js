@@ -1,5 +1,4 @@
-import { $$, animate, later } from '../../lib/dom.js';
-import { play } from '../../lib/sound.js';
+import { $$, animate } from '../../lib/dom.js';
 import { esc } from '../../lib/words.js';
 import { thing } from '../../art/draw.js';
 import { STAGES, kept } from '../../state.js';
@@ -25,7 +24,6 @@ export function bench() {
     enter(el) {
       $$('.bench div', el).forEach((d, i) => {
         animate(d, DROP, 460, 'ease-in', 150 + i * 130);
-        later(() => play('thud', 0.5, 0.9 + i * 0.06), 500 + i * 130);
       });
     },
   };

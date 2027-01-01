@@ -1,5 +1,4 @@
 import { $, animate, isTall } from '../lib/dom.js';
-import { play } from '../lib/sound.js';
 import { clock, day, esc, many, number, scatter } from '../lib/words.js';
 import { state } from '../state.js';
 
@@ -28,7 +27,7 @@ export function projectView(p, label) {
     <div class="pj">
       <div class="pl">
         <p>${label}</p>
-        <h2>${esc(p.name)}</h2>
+        <h2 class="${p.name.length > 14 ? 'long' : ''}">${esc(p.name)}</h2>
         <p class="ab">${esc(p.about)}</p>
         ${p.parts.length ? `<ul class="pt">${p.parts.map((t) => `<li><b>+</b>${esc(t)}</li>`).join('')}</ul>` : ''}
         <p>${many(total, 'commit')}${langs ? ` in ${langs}` : ''}
@@ -55,7 +54,6 @@ export function openDetail(p, button) {
   cameFrom = button;
   panel.hidden = false;
   panel.innerHTML = `<button type="button">Close</button>${projectView(p, `First commit ${day(p.commits[0].at)}`)}`;
-  play('whoosh', 0.5, 1.3);
   animate(
     panel,
     [{ transform: 'translateY(100%)' }, { transform: 'none' }],

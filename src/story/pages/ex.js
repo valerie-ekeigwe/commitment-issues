@@ -1,5 +1,4 @@
 import { $, $$, SPRING, animate, slideIn, wait } from '../../lib/dom.js';
-import { play } from '../../lib/sound.js';
 import { esc } from '../../lib/words.js';
 import { theEx } from '../../data/love.js';
 
@@ -41,7 +40,6 @@ export function ex(year) {
           220,
           SPRING,
         );
-        play('pop', 0.6, mine ? 1.3 : 0.9);
       };
 
       replies.style.visibility = 'hidden';

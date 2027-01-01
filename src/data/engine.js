@@ -145,8 +145,8 @@ export function readYear(data, includePrivate) {
     ['The Vanisher', clamp(gap.days / 1.6)],
     ['Secret Builder', clamp((hidden / (repos.length || 1)) * 100)],
     ['Serial Starter', clamp(started.length * 5.6)],
-    ['Night Shift', clamp((night / total) * 200)],
-    ['Lifer', clamp(((top?.commits.length || 0) / total) * 100)],
+    ['Night Shift', clamp((night / Math.max(20, total)) * 200)],
+    ['Lifer', clamp(((top?.commits.length || 0) / Math.max(20, total)) * 100)],
     ['Clockwork', clamp(active.length / 3.65)],
   ].sort((a, b) => b[1] - a[1]);
 

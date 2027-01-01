@@ -39,8 +39,13 @@ export async function newestCommits(login, year = 2026) {
     if (found.length >= total || !res.items.length) break;
   }
 
+  // copies of a repo repeat its commits, so keep each one once, in your own repo if you have it
+  const unique = new Map();
+  for (const c of found) if (!unique.has(c.sha) || info[c.repository.full_name]) unique.set(c.sha, c);
+  const commits = [...unique.values()];
+
   const repos = {};
-  for (const { repository: r } of found) {
+  for (const { repository: r } of commits) {
     const own = info[r.full_name];
     repos[r.full_name] ??= {
       name: r.name,
@@ -52,7 +57,7 @@ export async function newestCommits(login, year = 2026) {
       isNew: own?.created_at.startsWith(`${year}`) ?? false,
     };
   }
-  for (const { repository: r } of found)
+  for (const { repository: r } of commits)
     for (const lang of Object.keys(repos[r.full_name].langs)) repos[r.full_name].langs[lang]++;
 
   return {
@@ -60,7 +65,7 @@ export async function newestCommits(login, year = 2026) {
     tz: timeZone(),
     partial: total > found.length,
     repos,
-    commits: found.map((c) => [c.commit.author.date, c.repository.full_name, null, null, c.commit.message]),
+    commits: commits.map((c) => [c.commit.author.date, c.repository.full_name, null, null, c.commit.message]),
   };
 }
 

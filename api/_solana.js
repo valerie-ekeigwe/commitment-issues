@@ -48,6 +48,13 @@ export async function signMemo(memo, signer, blockhash, tag) {
   return signTransactionMessageWithSigners(message);
 }
 
+// proves a vote came from this site, since anybody can write a memo
+export async function signText(text) {
+  const { keyPair } = await getSigner();
+  const signed = await crypto.subtle.sign('Ed25519', keyPair.privateKey, new TextEncoder().encode(text));
+  return Buffer.from(signed).toString('base64url');
+}
+
 export async function wallet() {
   const { address } = await getSigner();
   const { value } = await connect().getBalance(address).send();

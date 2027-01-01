@@ -37,6 +37,9 @@
     },
     "api/promise.js": {
       "maxDuration": 30
+    },
+    "api/vote.js": {
+      "maxDuration": 30
     }
   }
 }

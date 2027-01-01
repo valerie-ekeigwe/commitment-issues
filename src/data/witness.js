@@ -5,10 +5,10 @@ const LETTERS = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 export const MOST_WITNESSES = 3;
 
 const bytes = (text) => new TextEncoder().encode(text);
-const hash = async (text) => new Uint8Array(await crypto.subtle.digest('SHA-256', bytes(text)));
+export const hash = async (text) => new Uint8Array(await crypto.subtle.digest('SHA-256', bytes(text)));
 
 // how solana writes addresses
-function base58(list) {
+export function base58(list) {
   let n = list.reduce((sum, b) => sum * 256n + BigInt(b), 0n);
   let text = '';
   while (n > 0n) {

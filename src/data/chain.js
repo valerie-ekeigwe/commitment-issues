@@ -3,7 +3,7 @@ import { readName, witnessAddress } from './witness.js';
 const RPC = 'https://api.devnet.solana.com';
 
 // asks Solana directly, so you don't have to trust this site
-async function ask(method, params) {
+export async function ask(method, params) {
   const res = await fetch(RPC, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

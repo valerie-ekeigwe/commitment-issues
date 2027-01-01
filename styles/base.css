@@ -1,0 +1,164 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --u: min(1vw, 1.7vh);
+  --ink: #14100f;
+  --cr: #ffe9e2;
+  --to: #f4502f;
+  --pk: #ff9dbb;
+  --bl: #3a52ee;
+  --wn: #650d28;
+  --gr: #12946b;
+  --nv: #16255e;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--to);
+  color-scheme: light;
+  font-family: Anybody, Impact, sans-serif;
+  font-weight: 800;
+  font-stretch: 84%;
+  color: var(--ink);
+  font-size: calc(var(--u) * 1.7);
+  line-height: 1.25;
+}
+h1,
+h2,
+p {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  font-stretch: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+  touch-action: manipulation;
+}
+input {
+  font: inherit;
+  color: inherit;
+  font-stretch: inherit;
+}
+:focus-visible {
+  outline: 4px solid var(--bl);
+  outline-offset: 3px;
+}
+svg {
+  overflow: visible;
+  display: block;
+}
+.v {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.v[hidden] {
+  display: none;
+}
+.big {
+  font-weight: 900;
+  line-height: 0.84;
+  font-stretch: 88%;
+}
+.act {
+  min-height: max(48px, calc(var(--u) * 4.6));
+  padding: 0 calc(var(--u) * 2.4);
+  background: var(--ink);
+  color: var(--cr);
+  font-weight: 900;
+  font-size: calc(var(--u) * 2);
+  white-space: nowrap;
+  transition: transform 0.12s;
+}
+.act:active {
+  transform: scale(0.97);
+}
+.act[disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+.line {
+  min-height: 48px;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+  font-weight: 800;
+}
+.fig {
+  height: 100%;
+}
+.fig svg {
+  height: 100%;
+  width: auto;
+}
+.ey {
+  transform-box: fill-box;
+  transform-origin: 50% 55%;
+  animation: bl 4.1s infinite;
+}
+.row {
+  display: flex;
+  gap: calc(var(--u) * 2);
+  align-items: center;
+  margin-top: calc(var(--u) * 2.2);
+  flex-wrap: wrap;
+}
+
+@media (hover: hover) {
+  .act:hover {
+    background: #2e2522;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  :root {
+    --u: min(2.5vw, 1.22vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes bl {
+  0%,
+  94%,
+  100% {
+    transform: none;
+  }
+  97% {
+    transform: scaleY(0.06);
+  }
+}
+.sub {
+  font-size: calc(var(--u) * 2.1);
+  margin: calc(var(--u) * 1) 0 0;
+  max-width: 46ch;
+}
+#squares {
+  z-index: 8;
+  display: none;
+  pointer-events: none;
+}
+.v[hidden] {
+  display: none;
+}

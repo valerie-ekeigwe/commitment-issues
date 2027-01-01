@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commitment Issues</title>
+<meta name="description" content="What you actually did on GitHub in 2026. ">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,600..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/setup.css">
+<link rel="stylesheet" href="styles/story.css">
+</head>
+<body>
+<main>
+<section class="v" id="door">
+ <div class="wall" aria-hidden="true"></div>
+ <div class="fig" id="spy"></div>
+ <div class="in">
+  <code id="typed" aria-hidden="true">git commit -m</code>
+  <h1 class="big" aria-label="Commitment Issues"><span aria-hidden="true">"<b>COMMIT</b>MENT<br>ISSUES"</span></h1>
+  <form id="lookup"><label><span>github.com/</span><input id="who" aria-label="Your GitHub username" placeholder="your-username" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="act">Read my year</button></form>
+  <p id="say" role="status">See what you did on GitHub in 2026, and how long you disappeared for.</p>
+ </div>
+</section>
+
+<section class="v step" id="ask" hidden>
+ <div class="l"><h2>Is this you?<br><span id="login"></span></h2><p>Which repos should I look at? I only read dates, commit messages and line counts.</p>
+  <button type="button" class="pick" data-repos="public" aria-pressed="true"><b>Public repos</b><span id="public-size"></span></button>
+  <button type="button" class="pick" data-repos="all" aria-pressed="false"><b>Public and private repos</b><span id="all-size"></span></button>
+  <div class="row"><button type="button" class="act" id="continue">Use these repos</button><button type="button" class="line" data-go="door">Back</button></div>
+  <p id="note">For private repos, GitHub will ask you to sign in first. Nobody else can open yours, and I don't save anything.</p></div>
+ <div class="r"><div class="fig" id="coat"></div></div>
+</section>
+
+<section class="v step" id="extra" hidden>
+ <div class="l"><h2>What did GitHub miss?</h2><p>Add hardware, designs, or anything half finished on your desk. Tap a name to take it off. Tap the status to change it.</p>
+  <div class="row"><button type="button" class="act" id="make">Make my issue</button><button type="button" class="line" data-go="ask">Back</button></div></div>
+ <div class="r"><ul id="things"></ul><form id="add"><input id="new-thing" aria-label="Add something you started" placeholder="Add something you started" maxlength="26" autocomplete="off"><button>Add</button></form></div>
+</section>
+
+<section class="v" id="read" hidden><div id="progress">0</div><div id="log" aria-hidden="true"></div><div class="fig" id="sneak"></div></section>
+
+<section class="v" id="issue" hidden><div id="bars"></div><div id="pages"></div><div id="nav"><button type="button" id="back">Back</button><button type="button" id="next">Next</button></div><div id="detail" hidden></div></section>
+<div id="squares" class="v"></div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

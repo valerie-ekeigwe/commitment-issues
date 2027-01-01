@@ -7,6 +7,7 @@ export const state = {
   includePrivate: false,
   year: null,
   things: [],
+  alibi: null,
 };
 
 export const VALERIES_THINGS = [
@@ -16,6 +17,24 @@ export const VALERIES_THINGS = [
   { name: 'Giant Kobo', art: 'reader', stage: 0 },
   { name: 'Smart bookmark', art: 'mark', stage: 0 },
   { name: 'Pandem', art: 'ticket', stage: 1 },
+];
+
+// from my linkedin. it covers the 159 days GitHub missed
+export const VALERIES_ALIBI = [
+  {
+    name: 'Nursing office',
+    did: 'Moved their whole site, built an agent',
+    start: '2026-05-01',
+    end: '2026-08-31',
+  },
+  {
+    name: 'Student Engagement',
+    did: 'Planned events, started another agent',
+    start: '2026-08-01',
+    end: '2026-12-31',
+  },
+  { name: 'Capsrow', did: 'Contract work, the whole time', start: '2026-01-01', end: '2026-12-31' },
+  { name: 'Blueprint', did: 'Still running the club', start: '2026-01-01', end: '2026-12-31' },
 ];
 
 export const kept = () => state.things.filter((t) => !t.skip);

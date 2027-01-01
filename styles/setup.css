@@ -406,3 +406,19 @@
     height: calc(var(--u) * 24);
   }
 }
+#where {
+  display: block;
+  margin-top: calc(var(--u) * 3);
+}
+#where[hidden] {
+  display: none;
+}
+#where input {
+  display: block;
+  width: 100%;
+  height: 56px;
+  margin-top: 8px;
+  padding: 0 14px;
+  border: 5px solid var(--ink);
+  background: #fff1d0;
+}

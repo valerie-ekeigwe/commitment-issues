@@ -450,6 +450,7 @@ const INTO = {
   style: 'blink',
   share: 'card',
   type: 'drag',
+  alibi: 'blinds',
   ick: 'strips',
   couples: 'heart',
   bombshell: 'door',

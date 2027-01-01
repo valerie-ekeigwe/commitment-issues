@@ -1,5 +1,6 @@
 import { $ } from '../lib/dom.js';
-import { esc } from '../lib/words.js';
+import { readYear } from '../data/engine.js';
+import { day, esc } from '../lib/words.js';
 import { STAGES, state } from '../state.js';
 
 const LIMIT = 8;
@@ -14,6 +15,13 @@ export function showThings() {
       </li>`,
     )
     .join('');
+}
+
+// gone for a month or more? they get to explain
+export function askWhere() {
+  const { days, from, to } = readYear(state.data, state.includePrivate).gap;
+  $('#where').hidden = state.demo || days < 30;
+  $('#where span').textContent = `GitHub lost you from ${day(from)} to ${day(to)}. Where were you?`;
 }
 
 function change(e) {
@@ -44,4 +52,5 @@ function add(e) {
 export function wireExtra() {
   $('#things').addEventListener('click', change);
   $('#add').addEventListener('submit', add);
+  $('#where input').addEventListener('input', (e) => (state.alibi = e.target.value.trim()));
 }

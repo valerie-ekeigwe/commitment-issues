@@ -4,7 +4,7 @@ import { put } from '../art/draw.js';
 import { readYear } from '../data/engine.js';
 import { state } from '../state.js';
 import { go } from './travel.js';
-import { showThings } from './extra.js';
+import { askWhere, showThings } from './extra.js';
 
 const hasPrivate = () => Object.values(state.data.repos).some((r) => r.private);
 const canRead = () => state.demo || (state.signedIn && hasPrivate());
@@ -38,6 +38,7 @@ export function ask() {
     : 'You choose which ones on GitHub';
   pick(state.signedIn && hasPrivate());
   showThings();
+  askWhere();
   // you already picked on GitHub, so there's nothing left to ask
   go(state.signedIn && hasPrivate() ? 'extra' : 'ask');
 }
@@ -46,6 +47,9 @@ export function wireAsk() {
   for (const b of $$('.pick')) b.addEventListener('click', () => pick(b.dataset.repos === 'all'));
   $('#continue').addEventListener('click', (e) => {
     if (state.includePrivate && !canRead()) location.href = SIGN_IN();
-    else go('extra', e);
+    else {
+      askWhere();
+      go('extra', e);
+    }
   });
 }

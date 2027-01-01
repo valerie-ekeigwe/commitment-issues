@@ -1322,3 +1322,54 @@
     font-size: calc(var(--u) * 6.4);
   }
 }
+
+.jobs {
+  margin-top: calc(var(--u) * 2);
+}
+.jobs li {
+  border: 5px solid var(--ink);
+  color: var(--cr);
+  padding: calc(var(--u) * 0.7) calc(var(--u) * 1.6);
+  margin-bottom: calc(var(--u) * 0.7);
+}
+.jobs b {
+  display: block;
+  font-size: calc(var(--u) * 3);
+  font-weight: 900;
+  font-stretch: 80%;
+  line-height: 1;
+}
+.ends {
+  display: flex;
+  justify-content: space-between;
+  border-top: 5px solid var(--ink);
+  padding-top: 4px;
+}
+.excuse {
+  font-size: calc(var(--u) * 6.4);
+  font-weight: 900;
+  font-stretch: 78%;
+  line-height: 0.95;
+  max-width: 62%;
+  margin: calc(var(--u) * 4) 0 calc(var(--u) * 2);
+  color: #d9341a;
+  overflow-wrap: anywhere;
+}
+.pg-alibi .fig {
+  position: absolute;
+  right: calc(var(--u) * 7);
+  bottom: calc(var(--u) * -3);
+  height: calc(var(--u) * 44);
+}
+@media (max-aspect-ratio: 1/1) {
+  .jobs b {
+    font-size: calc(var(--u) * 2.4);
+  }
+  .excuse {
+    font-size: calc(var(--u) * 4.4);
+    max-width: none;
+  }
+  .pg-alibi .fig {
+    height: calc(var(--u) * 34);
+  }
+}

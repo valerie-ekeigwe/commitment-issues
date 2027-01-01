@@ -1,6 +1,12 @@
 # Commitment Issues
 
-Type your GitHub name and find out what you did in 2026, and when you disappeared.
+**My entry for the [DEV New Year Challenge](https://dev.to/challenges/new-year-2026-12-30), Build Your 2026 Archive, with Solana.**
+
+### [commitmentissues.vercel.app](https://commitmentissues.vercel.app)
+
+Type your GitHub name and find out what you did in 2026, and when you disappeared. I disappeared for 159 days, which is where the name comes from. Type `valerie-ekeigwe` to see mine.
+
+![Six screens from my year](docs/screens.jpg)
 
 It turns your commits into a story you tap through. You find out your attachment style, your GitHub's age and which project still misses you, then you get your open issues for 2027. Things you built that never made it to GitHub can go in too.
 

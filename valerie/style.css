@@ -1,0 +1,417 @@
+:root {
+  --ink: #2a1620;
+  --cream: #fffaf0;
+  --bar: #e2f0e0;
+  --coral: #d93c1c;
+  --row: 30px;
+  --edge: 34px;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background: #241636;
+  color: var(--ink);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+}
+ul {
+  list-style: none;
+}
+svg text {
+  font-family: 'Bagel Fat One', sans-serif;
+}
+
+/* the couch */
+#room {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #241636;
+}
+#room svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#wall {
+  transition: fill 0.7s;
+}
+.mood {
+  display: none;
+}
+.mood.on {
+  display: block;
+}
+#val,
+#bill,
+#bill-head {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+#bill-eyes {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* printer paper. the green bars are as tall as one line of text */
+#paper {
+  position: relative;
+  min-height: 100svh;
+  padding: 0 calc(var(--edge) + clamp(14px, 3.4vw, 54px));
+  background:
+    radial-gradient(circle, #241636 5px, transparent 5.6px) 0 0 / var(--edge) var(--row) repeat-y,
+    radial-gradient(circle, #241636 5px, transparent 5.6px) 100% 0 / var(--edge) var(--row) repeat-y,
+    linear-gradient(
+      90deg,
+      var(--cream) var(--edge),
+      transparent var(--edge) calc(100% - var(--edge)),
+      var(--cream) 0
+    ),
+    repeating-linear-gradient(var(--cream) 0 calc(var(--row) * 2), var(--bar) 0 calc(var(--row) * 4));
+}
+#loading {
+  padding-top: 40vh;
+  font-size: 22px;
+}
+section {
+  padding: calc(var(--row) * 3) 0;
+  border-bottom: 2px dashed #2a162055;
+  display: flex;
+  flex-direction: column;
+  gap: var(--row);
+}
+section:last-child {
+  border: 0;
+  min-height: 90svh;
+}
+header {
+  min-height: calc(100svh - var(--row) * 9);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--row);
+}
+header p:first-child,
+.cmd,
+.out,
+.flag,
+figcaption {
+  font-family: 'Martian Mono', monospace;
+  font-size: 13px;
+  line-height: var(--row);
+}
+h1 {
+  font:
+    400 clamp(46px, 6.2vw, 104px) / 0.98 'Bagel Fat One',
+    sans-serif;
+  text-wrap: balance;
+}
+.big {
+  font-size: clamp(19px, 1.7vw, 25px);
+  line-height: 1.35;
+  font-weight: 600;
+  max-width: 26em;
+}
+
+/* who's talking */
+.bill,
+.me,
+.quiet {
+  font-size: clamp(23px, 2.35vw, 36px);
+  line-height: 1.2;
+  font-weight: 700;
+  max-width: 20em;
+  text-wrap: pretty;
+}
+.bill b,
+.me b {
+  display: block;
+  font:
+    400 15px / 1.6 'Bagel Fat One',
+    sans-serif;
+}
+/* only says his name once in a row */
+.bill + .bill b {
+  display: none;
+}
+.me {
+  color: var(--coral);
+  align-self: flex-end;
+  text-align: right;
+}
+.quiet {
+  align-self: flex-end;
+  color: var(--coral);
+}
+
+/* what git says */
+.cmd {
+  font-size: clamp(13px, 1.1vw, 16px);
+  font-weight: 700;
+  background: var(--ink);
+  color: #fff;
+  padding: 0 14px;
+  align-self: flex-start;
+  max-width: 100%;
+  min-height: var(--row);
+  overflow-wrap: anywhere;
+}
+.cmd:not(.done) span::after {
+  content: '_';
+}
+.out li {
+  min-height: var(--row);
+}
+.out time {
+  color: var(--coral);
+}
+.out span {
+  font-weight: 700;
+}
+.bad {
+  color: var(--coral);
+}
+.out .mod {
+  padding-left: 3em;
+  color: var(--coral);
+}
+.lanes li {
+  display: grid;
+  grid-template-columns: 12.5em 1fr 2.4em;
+  white-space: nowrap;
+  align-items: center;
+  gap: 10px;
+}
+.lanes i {
+  position: relative;
+  height: 20px;
+  border-bottom: 1px solid #2a162040;
+}
+.lanes s {
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  height: 18px;
+  margin-left: -2px;
+  background: var(--coral);
+}
+.lanes em {
+  font-style: normal;
+  text-align: right;
+}
+.lanes .months {
+  display: flex;
+  height: auto;
+  border: 0;
+  font-size: 11px;
+  font-style: normal;
+}
+.months u {
+  flex: 1;
+  text-decoration: none;
+}
+.empty {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20px, 1fr));
+  gap: 5px;
+}
+.empty i {
+  aspect-ratio: 1;
+  border: 2px solid #2a162038;
+}
+figure {
+  align-self: center;
+  width: min(100%, 480px);
+  background: #fff;
+  border: 4px solid var(--ink);
+  padding: 14px 14px 4px;
+  rotate: -2deg;
+}
+figure:nth-of-type(even) {
+  rotate: 2deg;
+}
+figure svg {
+  display: block;
+  width: 100%;
+}
+.stamp {
+  align-self: center;
+  font:
+    400 clamp(34px, 4.9vw, 78px) / 0.95 'Bagel Fat One',
+    sans-serif;
+  color: var(--coral);
+  border: 7px solid;
+  padding: 0.35em 0.5em 0.4em;
+  rotate: -5deg;
+  text-align: center;
+  max-width: 9em;
+  margin: var(--row) 0;
+}
+
+/* the homework */
+#slips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  border-top: 2px dashed var(--ink);
+  border-left: 2px dashed var(--ink);
+  background: var(--cream);
+}
+#slips li {
+  border-right: 2px dashed var(--ink);
+  border-bottom: 2px dashed var(--ink);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+.pic {
+  height: 118px;
+}
+.pic svg {
+  height: 100%;
+  width: 100%;
+}
+h3 {
+  font:
+    400 24px / 1 'Bagel Fat One',
+    sans-serif;
+}
+#slips p {
+  font-size: 15.5px;
+  line-height: 1.35;
+}
+#slips .flag {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--coral);
+}
+.tally {
+  min-height: 26px;
+  margin-top: auto;
+}
+.tally svg {
+  height: 24px;
+  vertical-align: middle;
+  margin-right: 7px;
+}
+button,
+.next {
+  font:
+    400 18px / 1.1 'Bagel Fat One',
+    sans-serif;
+  background: var(--ink);
+  color: #fff;
+  border: 0;
+  padding: 13px 16px 14px;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover,
+.next:hover {
+  background: var(--coral);
+}
+button:active,
+.next:active {
+  transform: translateY(2px);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:focus-visible {
+  outline: 4px solid #3a52ee;
+  outline-offset: 3px;
+}
+.voted button {
+  display: none;
+}
+#slips .mine {
+  background: #ffd3df;
+}
+#slips .mine::after {
+  content: 'Your pick';
+  position: absolute;
+  top: 16px;
+  right: 12px;
+  rotate: 8deg;
+  font:
+    400 19px / 1 'Bagel Fat One',
+    sans-serif;
+  color: var(--coral);
+  border: 3px solid;
+  padding: 5px 8px 6px;
+}
+.why {
+  max-width: 38em;
+  font-size: 16.5px;
+  line-height: 1.5;
+}
+.next {
+  align-self: flex-start;
+  font-size: clamp(22px, 2.3vw, 34px);
+  padding: 20px 26px 22px;
+  background: var(--coral);
+}
+.next:hover {
+  background: var(--ink);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  :root {
+    --row: 26px;
+    --edge: 22px;
+  }
+  body {
+    display: block;
+  }
+  #room {
+    height: 37svh;
+    z-index: 2;
+    border-bottom: 4px solid var(--ink);
+  }
+  #paper {
+    padding: 0 calc(var(--edge) + 12px);
+  }
+  section:last-child {
+    min-height: 62svh;
+  }
+  header {
+    min-height: 52svh;
+    justify-content: flex-start;
+  }
+  header p:first-child,
+  .out {
+    font-size: 11.5px;
+  }
+  .lanes li {
+    grid-template-columns: 12.2em 1fr 1.8em;
+    gap: 6px;
+    font-size: 10px;
+  }
+  .lanes .months {
+    font-size: 8px;
+  }
+  #slips {
+    grid-template-columns: 1fr 1fr;
+  }
+  #slips li {
+    padding: 12px;
+  }
+  .pic {
+    height: 84px;
+  }
+  #slips .mine::after {
+    top: 8px;
+    right: 6px;
+    font-size: 15px;
+  }
+  button {
+    font-size: 16px;
+  }
+}

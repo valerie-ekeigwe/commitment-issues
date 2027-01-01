@@ -1,0 +1,923 @@
+{
+ "login": "valerie-ekeigwe",
+ "tz": "America/Toronto",
+ "repos": {
+  "satellite-detector": {
+   "name": "Satellite Detector",
+   "about": "Finds satellites in night sky video",
+   "parts": [
+    "Learns the sky from the last 31 frames",
+    "Subtracts it from the current one",
+    "Follows every dot that moves"
+   ],
+   "langs": {
+    "Python": 291
+   },
+   "private": false,
+   "isNew": true
+  },
+  "darkroom": {
+   "name": "Darkroom",
+   "about": "Portfolio you scroll through like a darkroom",
+   "parts": [
+    "Next.js, three.js, GSAP and Lenis",
+    "My name develops in the tray",
+    "Projects hang on the line"
+   ],
+   "langs": {
+    "CSS": 247,
+    "TypeScript": 435,
+    "HTML": 162,
+    "JavaScript": 11361
+   },
+   "private": true,
+   "isNew": true
+  },
+  "valerie-ekeigwe": {
+   "name": "My profile page",
+   "about": "The front door of my GitHub",
+   "parts": [],
+   "langs": {
+    "Python": 120
+   },
+   "private": false,
+   "isNew": false,
+   "since": "2025-07-09"
+  },
+  "still": {
+   "name": "Still",
+   "about": "Turns a docked iPad into a home screen",
+   "parts": [
+    "A home screen for the room it is in",
+    "Goes with a stand I am designing"
+   ],
+   "langs": {
+    "Swift": 1314
+   },
+   "private": true,
+   "isNew": true
+  },
+  "blueprint-website": {
+   "name": "Blueprint",
+   "about": "Website for the student club I run",
+   "parts": [
+    "Careers portal with real applications",
+    "Sends its own emails through Brevo",
+    "React, with an admin page for interviews"
+   ],
+   "langs": {
+    "JavaScript": 181,
+    "TypeScript": 8086,
+    "HTML": 30
+   },
+   "private": false,
+   "isNew": true,
+   "mine": false
+  },
+  "keepsake": {
+   "name": "Keepsake",
+   "about": "Everything I want to buy, in bubbles",
+   "parts": [
+    "Reads the price and picture from a store link",
+    "Pricier things get bigger bubbles",
+    "Asks later if you still want it"
+   ],
+   "langs": {
+    "Swift": 5925
+   },
+   "private": true,
+   "isNew": true
+  },
+  "ASHA-backend": {
+   "name": "ASHA",
+   "about": "Money app that gives you spending advice",
+   "parts": [
+    "FastAPI back end",
+    "Next.js front end",
+    "Gemini writes the advice"
+   ],
+   "langs": {
+    "Python": 474
+   },
+   "private": false,
+   "isNew": true
+  },
+  "shelfie": {
+   "name": "Shelfie",
+   "about": "Tells you when your makeup expires",
+   "parts": [
+    "Scans a barcode or a label",
+    "Counts from the day you opened it",
+    "Reminds you before it goes off"
+   ],
+   "langs": {
+    "Swift": 3989
+   },
+   "private": true,
+   "isNew": true
+  },
+  "ASHA-web": {
+   "name": "ASHA",
+   "about": "Money app that gives you spending advice",
+   "parts": [
+    "FastAPI back end",
+    "Next.js front end",
+    "Gemini writes the advice"
+   ],
+   "langs": {
+    "TypeScript": 2648,
+    "CSS": 79
+   },
+   "private": false,
+   "isNew": true
+  },
+  "contribution-sky": {
+   "name": "Contribution Sky",
+   "about": "My commit graph as a night sky",
+   "parts": [
+    "Every day with a commit is a star",
+    "A satellite sweeps across them",
+    "A GitHub Action redraws it every night"
+   ],
+   "langs": {
+    "Python": 115
+   },
+   "private": false,
+   "isNew": true
+  },
+  "huddle": {
+   "name": "Huddle",
+   "about": "Blocks your phone while you study",
+   "parts": [
+    "Scan an NFC tag to start",
+    "Blocks every app except the ones you pick",
+    "Locks them again when your break ends"
+   ],
+   "langs": {
+    "Swift": 3867
+   },
+   "private": true,
+   "isNew": true
+  },
+  "envoy": {
+   "name": "Envoy",
+   "about": "Split a bill over e-Transfer",
+   "parts": [
+    "Sends the requests for you",
+    "Reminds people until they pay",
+    "Made with a team for Interac U-Innovate"
+   ],
+   "langs": {
+    "JavaScript": 542,
+    "HTML": 14,
+    "CSS": 196
+   },
+   "private": true,
+   "isNew": true
+  }
+ },
+ "commits": [
+  [
+   "2026-05-14T00:13:47Z",
+   "blueprint-website",
+   2798,
+   0,
+   "Initial Blueprint website upload"
+  ],
+  [
+   "2026-05-14T11:02:21Z",
+   "blueprint-website",
+   557,
+   769,
+   "Updated social page"
+  ],
+  [
+   "2026-05-14T11:05:39Z",
+   "blueprint-website",
+   4,
+   3,
+   "updating tab icon"
+  ],
+  [
+   "2026-05-14T11:34:23Z",
+   "blueprint-website",
+   453,
+   252,
+   "added sound effect, removed ticker, edited footer"
+  ],
+  [
+   "2026-05-14T18:19:07Z",
+   "blueprint-website",
+   338,
+   47,
+   "format fixes"
+  ],
+  [
+   "2026-05-14T18:38:42Z",
+   "blueprint-website",
+   158,
+   104,
+   "final update I"
+  ],
+  [
+   "2026-05-16T01:15:55Z",
+   "blueprint-website",
+   1174,
+   729,
+   "feat: careers portal, React Router, social page, newsletter signup"
+  ],
+  [
+   "2026-05-16T02:23:51Z",
+   "blueprint-website",
+   275,
+   37,
+   "Apply edits"
+  ],
+  [
+   "2026-05-16T18:33:09Z",
+   "blueprint-website",
+   1153,
+   781,
+   "Apply Revamp"
+  ],
+  [
+   "2026-05-16T19:05:15Z",
+   "blueprint-website",
+   12,
+   12,
+   "subtle sound updates"
+  ],
+  [
+   "2026-05-16T20:20:35Z",
+   "blueprint-website",
+   1,
+   1,
+   "update application email"
+  ],
+  [
+   "2026-05-16T20:37:53Z",
+   "blueprint-website",
+   3,
+   1,
+   "fix base path and add CNAME"
+  ],
+  [
+   "2026-05-16T21:00:46Z",
+   "blueprint-website",
+   172,
+   257,
+   "apply page rewrite, 8hr commitment, email update"
+  ],
+  [
+   "2026-05-17T21:18:44Z",
+   "blueprint-website",
+   1,
+   1,
+   "add email icons"
+  ],
+  [
+   "2026-05-17T21:31:50Z",
+   "blueprint-website",
+   0,
+   0,
+   "add email icons"
+  ],
+  [
+   "2026-05-17T21:37:02Z",
+   "blueprint-website",
+   0,
+   0,
+   "add new instagram icons"
+  ],
+  [
+   "2026-05-17T21:47:10Z",
+   "blueprint-website",
+   0,
+   0,
+   "add email icons"
+  ],
+  [
+   "2026-05-17T22:32:23Z",
+   "blueprint-website",
+   29,
+   12,
+   "add emailjs newsletter and careers templates"
+  ],
+  [
+   "2026-05-17T23:10:49Z",
+   "blueprint-website",
+   86,
+   0,
+   "Added Usubscribe Page"
+  ],
+  [
+   "2026-05-18T00:11:29Z",
+   "blueprint-website",
+   1,
+   0,
+   "Adding New Team Member"
+  ],
+  [
+   "2026-05-18T00:27:27Z",
+   "blueprint-website",
+   3,
+   0,
+   "Edit confirmation box"
+  ],
+  [
+   "2026-05-18T00:48:09Z",
+   "blueprint-website",
+   45,
+   52,
+   "fixed App mobile layout"
+  ],
+  [
+   "2026-05-18T14:58:39Z",
+   "blueprint-website",
+   311,
+   25,
+   "wire brevo application emails"
+  ],
+  [
+   "2026-05-18T15:47:23Z",
+   "blueprint-website",
+   50,
+   3,
+   "New Email Templates for Apply"
+  ],
+  [
+   "2026-05-18T16:16:24Z",
+   "blueprint-website",
+   14,
+   4,
+   "Adding Verceljson"
+  ],
+  [
+   "2026-05-18T16:31:42Z",
+   "blueprint-website",
+   2,
+   2,
+   "include api in tsconfig"
+  ],
+  [
+   "2026-05-18T16:37:17Z",
+   "blueprint-website",
+   17,
+   0,
+   "fix vercel api module type"
+  ],
+  [
+   "2026-05-18T16:38:23Z",
+   "blueprint-website",
+   0,
+   5,
+   "fix vercel.json"
+  ],
+  [
+   "2026-05-18T16:58:01Z",
+   "blueprint-website",
+   49,
+   7,
+   "fix: add env var checks and CORS to send-application API"
+  ],
+  [
+   "2026-05-18T23:26:50Z",
+   "blueprint-website",
+   10,
+   27,
+   "fix api commonjs"
+  ],
+  [
+   "2026-05-18T23:32:51Z",
+   "blueprint-website",
+   0,
+   0,
+   "rename api to cjs"
+  ],
+  [
+   "2026-05-18T23:42:02Z",
+   "blueprint-website",
+   0,
+   0,
+   "clear dist and force cjs"
+  ],
+  [
+   "2026-05-18T23:43:17Z",
+   "blueprint-website",
+   2,
+   4,
+   "use esm syntax in cjs file"
+  ],
+  [
+   "2026-05-18T23:44:28Z",
+   "blueprint-website",
+   0,
+   5,
+   "fix vercel.json"
+  ],
+  [
+   "2026-05-18T23:48:06Z",
+   "blueprint-website",
+   0,
+   1,
+   "fix vercel routing"
+  ],
+  [
+   "2026-05-18T23:57:47Z",
+   "blueprint-website",
+   2,
+   19,
+   "remove type module fix api"
+  ],
+  [
+   "2026-05-19T02:39:31Z",
+   "blueprint-website",
+   31,
+   54,
+   "full apply link"
+  ],
+  [
+   "2026-05-19T06:24:07Z",
+   "blueprint-website",
+   9,
+   12,
+   "add all fields to application"
+  ],
+  [
+   "2026-05-19T06:47:05Z",
+   "blueprint-website",
+   6,
+   3,
+   "remove vp tech web, spam note, social 3 posts"
+  ],
+  [
+   "2026-05-19T18:51:00Z",
+   "blueprint-website",
+   2,
+   2,
+   "remove strict mode fix double send"
+  ],
+  [
+   "2026-05-19T19:11:17Z",
+   "blueprint-website",
+   86,
+   70,
+   "add subscribe error message and email validation"
+  ],
+  [
+   "2026-05-19T19:22:09Z",
+   "blueprint-website",
+   19,
+   16,
+   "duplicate subscribe fix and email validation"
+  ],
+  [
+   "2026-05-19T19:47:46Z",
+   "blueprint-website",
+   72,
+   21,
+   "add brevo subscribe endpoint"
+  ],
+  [
+   "2026-05-20T00:37:39Z",
+   "blueprint-website",
+   75,
+   250,
+   "update roles data and remove vp tech ops from open positions"
+  ],
+  [
+   "2026-05-20T00:53:27Z",
+   "blueprint-website",
+   1,
+   0,
+   "add sender to subscribe email"
+  ],
+  [
+   "2026-05-20T09:35:22Z",
+   "blueprint-website",
+   2,
+   3,
+   "Debugging statement for error404"
+  ],
+  [
+   "2026-05-20T09:55:31Z",
+   "blueprint-website",
+   20,
+   33,
+   "edit sendapplication.js"
+  ],
+  [
+   "2026-05-20T10:02:56Z",
+   "blueprint-website",
+   39,
+   48,
+   "restore send-application and fix subscribe"
+  ],
+  [
+   "2026-05-20T10:27:45Z",
+   "blueprint-website",
+   21,
+   47,
+   "add subscribedEmails duplicate check to apply"
+  ],
+  [
+   "2026-05-20T10:30:50Z",
+   "blueprint-website",
+   1,
+   0,
+   "add subscribedEmails duplicate check to apply"
+  ],
+  [
+   "2026-05-20T10:37:38Z",
+   "blueprint-website",
+   1,
+   1,
+   "fix brevo to name field"
+  ],
+  [
+   "2026-05-20T14:04:22Z",
+   "blueprint-website",
+   1,
+   1,
+   "Updated discord link"
+  ],
+  [
+   "2026-05-20T14:13:17Z",
+   "blueprint-website",
+   2,
+   2,
+   "update discord link"
+  ],
+  [
+   "2026-05-26T15:14:12Z",
+   "blueprint-website",
+   167,
+   0,
+   "add interview admin page"
+  ],
+  [
+   "2026-05-26T15:21:28Z",
+   "blueprint-website",
+   36,
+   0,
+   "add interview route"
+  ],
+  [
+   "2026-06-05T18:15:55Z",
+   "blueprint-website",
+   157,
+   77,
+   "add interview route"
+  ],
+  [
+   "2026-06-05T19:22:33Z",
+   "ASHA-web",
+   283,
+   0,
+   "Initial commit from Create Next App"
+  ],
+  [
+   "2026-06-12T15:55:05Z",
+   "ASHA-web",
+   2605,
+   83,
+   "Initial commit - ASHA spending advisor"
+  ],
+  [
+   "2026-06-12T16:33:37Z",
+   "ASHA-backend",
+   501,
+   0,
+   "ASHA backend"
+  ],
+  [
+   "2026-06-12T16:58:50Z",
+   "ASHA-backend",
+   14,
+   3,
+   "Add pandas, fastapi, uvicorn to requirements"
+  ],
+  [
+   "2026-06-12T17:06:57Z",
+   "ASHA-backend",
+   1,
+   1,
+   "Allow all origins for CORS"
+  ],
+  [
+   "2026-06-12T17:23:55Z",
+   "ASHA-backend",
+   2,
+   2,
+   "Skip metadata header row when parsing CSV"
+  ],
+  [
+   "2026-06-12T17:31:14Z",
+   "ASHA-backend",
+   4,
+   4,
+   "Switch to gemini-2.5-flash-lite model"
+  ],
+  [
+   "2026-11-18T17:18:54Z",
+   "valerie-ekeigwe",
+   156,
+   172,
+   "Redo profile README"
+  ],
+  [
+   "2026-11-18T19:42:31Z",
+   "valerie-ekeigwe",
+   0,
+   0,
+   "Merge pull request #1 from valerie-ekeigwe/profile-refresh"
+  ],
+  [
+   "2026-11-18T22:32:52Z",
+   "satellite-detector",
+   212,
+   0,
+   "satellite detector"
+  ],
+  [
+   "2026-11-18T22:34:54Z",
+   "contribution-sky",
+   158,
+   0,
+   "contribution graph but make it a night sky"
+  ],
+  [
+   "2026-11-18T22:34:57Z",
+   "valerie-ekeigwe",
+   1,
+   1,
+   "fix link"
+  ],
+  [
+   "2026-11-19T01:59:36Z",
+   "contribution-sky",
+   1,
+   1,
+   "use repo owner so forks just work"
+  ],
+  [
+   "2026-11-19T01:59:38Z",
+   "contribution-sky",
+   12,
+   0,
+   "how to use it on your own profile"
+  ],
+  [
+   "2026-11-19T01:59:56Z",
+   "contribution-sky",
+   0,
+   0,
+   "Merge pull request #1 from valerie-ekeigwe/fork-friendly"
+  ],
+  [
+   "2026-11-19T02:00:01Z",
+   "contribution-sky",
+   0,
+   0,
+   "Merge pull request #2 from valerie-ekeigwe/readme-howto"
+  ],
+  [
+   "2026-12-25T04:44:12Z",
+   "darkroom",
+   5,
+   1,
+   ""
+  ],
+  [
+   "2026-12-25T04:44:12Z",
+   "darkroom",
+   3472,
+   0,
+   ""
+  ],
+  [
+   "2026-12-25T06:25:37Z",
+   "satellite-detector",
+   120,
+   124,
+   "fix noise and speed check"
+  ],
+  [
+   "2026-12-25T06:38:51Z",
+   "huddle",
+   4932,
+   0,
+   ""
+  ],
+  [
+   "2026-12-25T06:38:51Z",
+   "shelfie",
+   4398,
+   0,
+   ""
+  ],
+  [
+   "2026-12-25T06:38:52Z",
+   "envoy",
+   783,
+   0,
+   ""
+  ],
+  [
+   "2026-12-25T06:38:52Z",
+   "still",
+   1405,
+   0,
+   ""
+  ],
+  [
+   "2026-12-25T06:39:07Z",
+   "satellite-detector",
+   14,
+   13,
+   "update readme"
+  ],
+  [
+   "2026-12-25T06:55:40Z",
+   "shelfie",
+   12,
+   38,
+   ""
+  ],
+  [
+   "2026-12-25T06:55:43Z",
+   "huddle",
+   15,
+   44,
+   ""
+  ],
+  [
+   "2026-12-25T06:55:45Z",
+   "still",
+   12,
+   35,
+   ""
+  ],
+  [
+   "2026-12-25T06:55:48Z",
+   "envoy",
+   9,
+   20,
+   ""
+  ],
+  [
+   "2026-12-25T06:55:51Z",
+   "satellite-detector",
+   18,
+   15,
+   "simpler readme"
+  ],
+  [
+   "2026-12-25T08:06:41Z",
+   "darkroom",
+   330,
+   380,
+   ""
+  ],
+  [
+   "2026-12-25T08:06:41Z",
+   "darkroom",
+   8493,
+   0,
+   ""
+  ],
+  [
+   "2026-12-26T00:31:30Z",
+   "darkroom",
+   53,
+   12,
+   ""
+  ],
+  [
+   "2026-12-26T00:31:46Z",
+   "darkroom",
+   1,
+   9,
+   ""
+  ],
+  [
+   "2026-12-26T10:50:25Z",
+   "keepsake",
+   3984,
+   0,
+   ""
+  ],
+  [
+   "2026-12-26T10:53:13Z",
+   "keepsake",
+   113,
+   11,
+   ""
+  ],
+  [
+   "2026-12-26T10:58:12Z",
+   "keepsake",
+   34,
+   9,
+   "look again"
+  ],
+  [
+   "2026-12-26T11:02:15Z",
+   "keepsake",
+   10,
+   29,
+   "look again"
+  ],
+  [
+   "2026-12-26T11:05:40Z",
+   "keepsake",
+   51,
+   21,
+   "look again"
+  ],
+  [
+   "2026-12-26T11:10:09Z",
+   "keepsake",
+   4,
+   3,
+   "look again"
+  ],
+  [
+   "2026-12-26T11:12:38Z",
+   "keepsake",
+   5,
+   5,
+   "look again"
+  ],
+  [
+   "2026-12-26T11:15:31Z",
+   "keepsake",
+   58,
+   8,
+   ""
+  ],
+  [
+   "2026-12-26T11:17:00Z",
+   "keepsake",
+   0,
+   1,
+   ""
+  ],
+  [
+   "2026-12-26T12:35:00Z",
+   "keepsake",
+   39,
+   30,
+   "look again"
+  ],
+  [
+   "2026-12-26T12:35:16Z",
+   "keepsake",
+   1500,
+   464,
+   "look again"
+  ],
+  [
+   "2026-12-26T12:40:38Z",
+   "keepsake",
+   57,
+   17,
+   "look again"
+  ],
+  [
+   "2026-12-26T12:46:04Z",
+   "keepsake",
+   17,
+   5,
+   "look again"
+  ],
+  [
+   "2026-12-27T22:51:57Z",
+   "keepsake",
+   885,
+   602,
+   "look again"
+  ],
+  [
+   "2026-12-27T22:57:55Z",
+   "keepsake",
+   11,
+   8,
+   "look again"
+  ],
+  [
+   "2026-12-27T23:03:14Z",
+   "keepsake",
+   4,
+   1,
+   "look again"
+  ],
+  [
+   "2026-12-27T23:07:11Z",
+   "keepsake",
+   1,
+   1,
+   "look again"
+  ]
+ ]
+}

@@ -10,12 +10,16 @@ Anyone can make a New Year's promise. The problem is that by March you can prete
 
 When you promise to close an issue, the site writes a fingerprint of that promise to Solana with the date. Your link opens a page that reads the fingerprint straight from Solana, checks it still matches, then reads your 2027 commits and tells you if you kept it. I can't change it and neither can you.
 
+Send the link to a friend and they can sign as your witness. Their name is scrambled before it goes on Solana and only someone with the link can read it. That's how the page remembers them without a database.
+
 Only the fingerprint goes on chain, so your name and your promise stay off it. You sign in with GitHub first, so nobody can promise for you. There is no wallet to connect and nothing to pay. It runs on devnet, which gets reset now and then, so a real launch would move to mainnet.
 
 ## Where things are
 
 - `src/data/engine.js` turns commits into gaps, streaks, projects and a character
 - `src/data/love.js` works out your attachment style, your GitHub's age and your ex
+- `src/data/dating.js` finds your type on paper, your bombshell and everyone you were seeing on the side
+- `src/data/witness.js` hides a witness's name and finds it again
 - `src/data/promises.js` has the promises, the fingerprint and the checks
 - `src/story/pages/` has one file per screen
 - `src/story/flow.js` turns each screen into the next one

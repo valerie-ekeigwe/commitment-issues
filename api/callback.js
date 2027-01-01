@@ -1,4 +1,8 @@
+import { packPromise } from '../src/data/promises.js';
+import { makePromise } from './promise.js';
 import { callbackUrl, cookie, readCookie, redirect, seal } from './_session.js';
+
+const DAY = 86400;
 
 async function trade(code, verifier) {
   const reply = await fetch('https://github.com/login/oauth/access_token', {
@@ -14,6 +18,26 @@ async function trade(code, verifier) {
   return (await reply.json()).access_token;
 }
 
+async function whoIs(token) {
+  const reply = await fetch('https://api.github.com/user', {
+    headers: { Authorization: `Bearer ${token}`, 'User-Agent': 'commitment-issues' },
+  });
+  const { login } = await reply.json();
+  if (!login) throw new Error('GitHub gave no name');
+  return login;
+}
+
+// makes the promise you signed in for, then shows it to you
+async function keepWord({ ids, as }, login) {
+  if (as.toLowerCase() !== login.toLowerCase()) return '/#not-you';
+  try {
+    return `/promise.html?new#${packPromise(await makePromise({ login, ids }))}`;
+  } catch (error) {
+    console.error('promise failed:', error.message);
+    return '/#promise-failed';
+  }
+}
+
 export default async function callback(req, res) {
   const { code, state } = Object.fromEntries(new URL(req.url, 'http://x').searchParams);
   const saved = readCookie(req, 'ci_login');
@@ -23,7 +47,10 @@ export default async function callback(req, res) {
   try {
     const token = await trade(code, saved.verifier);
     if (!token) return failed();
-    redirect(res, '/#mine', [clear, cookie('ci_session', seal({ token, until: Date.now() + 6e5 }), 600)]);
+    const login = await whoIs(token);
+    const me = cookie('ci_me', seal({ login, until: Date.now() + DAY * 1000 }), DAY);
+    if (saved.promise) return redirect(res, await keepWord(saved.promise, login), [clear, me]);
+    redirect(res, '/#mine', [clear, me, cookie('ci_session', seal({ token, until: Date.now() + 6e5 }), 600)]);
   } catch (error) {
     console.error('sign-in failed:', error.message);
     failed();

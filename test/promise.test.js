@@ -8,10 +8,17 @@ import {
 } from '@solana/kit';
 import { FailedTransactionMetadata, LiteSVM } from 'litesvm';
 import { signMemo } from '../api/_solana.js';
-import { keyFor } from '../api/_session.js';
+import { keyFor, seal } from '../api/_session.js';
 import handler, { makePromise } from '../api/promise.js';
 import { newestCommits } from '../src/data/github.js';
-import { YEAR, checkPromise, fingerprint, packPromise, unpackPromise, validIds } from '../src/data/promises.js';
+import {
+  YEAR,
+  checkPromise,
+  fingerprint,
+  packPromise,
+  unpackPromise,
+  validIds,
+} from '../src/data/promises.js';
 
 const SIGNATURE = '5'.repeat(88);
 const quiet = { active: [], night: 0, message: undefined };
@@ -78,23 +85,34 @@ test('the test wallet is always the same one', async () => {
   assert.notDeepEqual(keyFor('cookie'), keyFor('solana devnet wallet'));
 });
 
-test('only takes promises from the site itself', async () => {
-  process.env.SITE_URL = 'https://x.test';
+async function post(body, headers = {}) {
   const res = {
     setHeader() {},
     status(c) {
       this.code = c;
       return this;
     },
-    json() {},
+    json(sent) {
+      this.sent = sent;
+    },
   };
-  await handler({ method: 'POST', headers: { origin: 'https://evil.test' }, body: {} }, res);
-  assert.equal(res.code, 403);
-  await handler(
-    { method: 'POST', headers: { origin: 'https://x.test' }, body: { login: 'me', ids: ['nope'] } },
-    res,
-  );
-  assert.equal(res.code, 400);
+  const host = { host: 'x.test', origin: 'https://x.test' };
+  await handler({ method: 'POST', headers: { ...host, ...headers }, body }, res);
+  return res;
+}
+
+test('you can only promise as yourself', async () => {
+  process.env.SITE_URL = 'https://x.test';
+  process.env.GITHUB_CLIENT_SECRET = 'shh';
+  const cookie = `ci_me=${seal({ login: 'me', until: Date.now() + 1000 })}`;
+  const old = `ci_me=${seal({ login: 'me', until: Date.now() - 1000 })}`;
+  assert.equal((await post({ as: 'me', ids: ['gap'] }, { origin: 'https://evil.test' })).code, 403);
+  assert.equal((await post({ as: 'me', ids: ['nope'] }, { cookie })).code, 400);
+  assert.equal((await post({ as: 'me', ids: ['gap'] })).code, 401);
+  assert.equal((await post({ as: 'me', ids: ['gap'] }, { cookie: old })).code, 401);
+  assert.equal((await post({ as: 'me', ids: ['gap'] }, { cookie: 'ci_me=made-up' })).code, 401);
+  const other = await post({ as: 'my-friend', ids: ['gap'] }, { cookie });
+  assert.deepEqual([other.code, other.sent.error], [403, 'not-you']);
 });
 
 test('a promise is checked against 2027, never last year', async () => {

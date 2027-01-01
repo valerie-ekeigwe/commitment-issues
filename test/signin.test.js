@@ -45,7 +45,7 @@ test('sign-in comes back to the same browser', async () => {
   login({ url: '/api/login', headers: {} }, a);
   const state = new URL(a.headers.Location).searchParams.get('state');
   globalThis.fetch = (url) =>
-    json(url.includes('access_token') ? { access_token: 'ghu_x' } : { total_count: 1 });
+    json(url.includes('access_token') ? { access_token: 'ghu_x' } : { login: 'me' });
 
   const b = reply();
   await callback({ url: `/api/callback?code=c&state=${state}`, headers: { cookie: sent(a) } }, b);
@@ -69,7 +69,8 @@ test('picking repos signs you in on the same GitHub page', async () => {
   const to = new URL(a.headers.Location);
   assert.equal(to.pathname, '/apps/commitment-issues-2026/installations/new');
   let sentBody;
-  globalThis.fetch = (_, { body }) => {
+  globalThis.fetch = (url, { body }) => {
+    if (url.endsWith('/user')) return json({ login: 'me' });
     sentBody = JSON.parse(body);
     return json({ access_token: 'ghu_x' });
   };
@@ -78,6 +79,21 @@ test('picking repos signs you in on the same GitHub page', async () => {
   await callback({ url: back, headers: { cookie: sent(a) } }, b);
   assert.equal(b.headers.Location, '/#mine');
   assert.equal(sentBody.code_verifier, undefined);
+});
+
+test("signing in to promise won't do it for anyone else", async () => {
+  const a = reply();
+  const url = '/api/login?promise=gap&as=my-friend';
+  login({ url, headers: { 'sec-fetch-site': 'same-origin' } }, a);
+  const state = new URL(a.headers.Location).searchParams.get('state');
+  globalThis.fetch = (to) => json(to.includes('access_token') ? { access_token: 'ghu_x' } : { login: 'me' });
+  const b = reply();
+  await callback({ url: `/api/callback?code=c&state=${state}`, headers: { cookie: sent(a) } }, b);
+  assert.equal(b.headers.Location, '/#not-you');
+
+  const c = reply();
+  login({ url: '/api/login?promise=gap&as=me', headers: { 'sec-fetch-site': 'cross-site' } }, c);
+  assert.equal(open(sent(c).replace('ci_login=', '')).promise, undefined);
 });
 
 test('signing in from a preview address starts again on the main one', () => {

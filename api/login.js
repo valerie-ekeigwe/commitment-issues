@@ -1,9 +1,10 @@
 import { createHash, randomBytes } from 'node:crypto';
+import { validIds } from '../src/data/promises.js';
 import { callbackUrl, cookie, redirect, seal, siteUrl } from './_session.js';
 
 const APP = process.env.GITHUB_APP || 'commitment-issues-2026';
 
-// plain sign-in, or ?repos=1 to sign in and pick private repos on the same GitHub page
+// plain sign-in, or ?repos to sign in and pick private repos on the same GitHub page
 export default function login(req, res) {
   const { GITHUB_CLIENT_ID: id, GITHUB_CLIENT_SECRET: secret } = process.env;
   if (!id || !secret) return redirect(res, '/#signin-off');
@@ -13,11 +14,16 @@ export default function login(req, res) {
   if (req.headers.host && req.headers.host !== home.host) return redirect(res, new URL(req.url, home).href);
 
   const state = randomBytes(24).toString('base64url');
-  const picking = new URL(req.url, 'http://x').searchParams.has('repos');
-  if (picking) {
+  const params = new URL(req.url, 'http://x').searchParams;
+  if (params.has('repos')) {
     const url = `https://github.com/apps/${APP}/installations/new?state=${state}`;
     return redirect(res, url, [cookie('ci_login', seal({ state }), 600)]);
   }
+
+  // signing in to make a promise. only our own page can start this, so a link can't make one for you
+  const ids = params.get('promise')?.split(',');
+  const wants = validIds(ids) && req.headers['sec-fetch-site'] === 'same-origin';
+  const promise = wants ? { ids, as: params.get('as') || '' } : undefined;
 
   const verifier = randomBytes(32).toString('base64url');
   const url = new URL('https://github.com/login/oauth/authorize');
@@ -28,5 +34,5 @@ export default function login(req, res) {
     code_challenge: createHash('sha256').update(verifier).digest('base64url'),
     code_challenge_method: 'S256',
   });
-  redirect(res, url.toString(), [cookie('ci_login', seal({ state, verifier }), 600)]);
+  redirect(res, url.toString(), [cookie('ci_login', seal({ state, verifier, promise }), 600)]);
 }

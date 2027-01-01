@@ -5,7 +5,7 @@ const COLORS = ['#A9D3FF', '#FF9DBB', '#5CC7A3'];
 
 const best = (list, score) => [...list].sort((a, b) => score(b) - score(a))[0];
 
-// up to three projects, each for a different reason
+// up to two projects, each for a different reason
 function pick(year) {
   const left = new Set(year.projects.filter((p) => p.commits.length > 1));
   const picks = [];
@@ -26,7 +26,7 @@ function pick(year) {
       (p) => p.commits.length,
     ),
   );
-  return picks;
+  return picks.slice(0, 2);
 }
 
 export const spotlights = (year) =>

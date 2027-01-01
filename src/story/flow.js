@@ -302,6 +302,45 @@ export const flows = {
     next.style.zIndex = '';
   },
 
+  // a heart opens up in the middle
+  async heart({ old, next, enter }) {
+    const x = innerWidth / 2;
+    const y = innerHeight / 2;
+    const size = Math.hypot(innerWidth, innerHeight) * 1.15;
+    const shape = (s) =>
+      `path("M${x} ${y + s * 0.5} C${x - s} ${y - s * 0.1} ${x - s * 0.75} ${y - s * 0.85} ${x - s * 0.3} ${y - s * 0.72} C${x - s * 0.1} ${y - s * 0.66} ${x} ${y - s * 0.5} ${x} ${y - s * 0.4} C${x} ${y - s * 0.5} ${x + s * 0.1} ${y - s * 0.66} ${x + s * 0.3} ${y - s * 0.72} C${x + s * 0.75} ${y - s * 0.85} ${x + s} ${y - s * 0.1} ${x} ${y + s * 0.5} Z")`;
+    next.style.zIndex = 5;
+    enter();
+    await move(
+      next,
+      [
+        { clipPath: shape(1) },
+        { clipPath: shape(size * 0.24), offset: 0.35 },
+        { clipPath: shape(size * 0.2), offset: 0.5 },
+        { clipPath: shape(size * 2) },
+      ],
+      820,
+      'ease-in-out',
+    );
+    next.getAnimations({ subtree: false }).forEach((a) => a.cancel());
+    old.style.visibility = 'hidden';
+  },
+
+  // the page swings open like a front door
+  async door({ old, enter }) {
+    old.style.transformOrigin = '0 50%';
+    enter();
+    await move(
+      old,
+      [
+        { transform: 'perspective(160vw) rotateY(0deg)' },
+        { transform: 'perspective(160vw) rotateY(8deg)', offset: 0.2 },
+        { transform: 'perspective(160vw) rotateY(-96deg)' },
+      ],
+      680,
+    );
+  },
+
   // he drags the next one in himself
   async drag({ old, next, enter, glove }) {
     const hand = document.createElement('div');
@@ -410,6 +449,13 @@ const INTO = {
   reveal: 'shut',
   style: 'blink',
   share: 'card',
+  type: 'drag',
+  ick: 'strips',
+  couples: 'heart',
+  bombshell: 'door',
+  crowd: 'iris',
+  flings: 'blinds',
+  parents: 'door',
 };
 
 export const between = (from, to) => AFTER[`${from}>${to}`] || INTO[to] || 'iris';

@@ -110,7 +110,8 @@ export function issues(year) {
           play('stamp', 0.7);
           const link = new URL(`promise.html#${packPromise(promise)}`, location.href).href;
           seal.replaceWith(copyButton(link));
-          note.textContent = "It's official. Keep this link and open it in March to see how you're doing.";
+          note.textContent =
+            "It's official. Send this link to a friend and they can sign as your witness. Open it again in March to see how you're doing.";
         } catch (error) {
           for (const b of rows) b.disabled = false;
           seal.disabled = false;

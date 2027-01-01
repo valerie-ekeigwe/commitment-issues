@@ -1,20 +1,26 @@
-# Commitment Issues
+# Valerie is seeing someone
 
 **My entry for the [DEV New Year Challenge](https://dev.to/challenges/new-year-2026-12-30), Build Your 2026 Archive, with Solana.**
 
-### [commitmentissues.vercel.app](https://commitmentissues.vercel.app)
+### My year: [commitmentissues.vercel.app/valerie](https://commitmentissues.vercel.app/valerie)
 
-Type your GitHub name and find out what you did in 2026, and when you disappeared. I disappeared for 159 days, which is where the name comes from. Type `valerie-ekeigwe` to see mine.
+### Yours: [commitmentissues.vercel.app](https://commitmentissues.vercel.app)
 
-![Six screens from my year](docs/screens.jpg)
+![Me on the couch with Bill](docs/session.jpg)
 
-It turns your commits into a story you tap through. You find out your attachment style, your GitHub's age and which project still misses you, then you get your open issues for 2027. Things you built that never made it to GitHub can go in too.
+I started a lot of things in 2026 and finished almost none of them, so I went to therapy about it. Bill is a rubber duck and an engineer. He doesn't do feelings, so he goes through my git log instead. He brings up the 67 minutes between my last commit to one project and my first commit to the next, the 159 days I didn't push anything, and 1:38 AM on Christmas.
 
-If you were gone for a month or more, it asks where you were. Mine came from my LinkedIn. GitHub says I did nothing from June to November, and I actually had three jobs and a club to run. I also posted there once all year, so that got its own screen.
+Everything he says about my commits is worked out from the real ones in `demo/valerie.json`. The answers are mine.
+
+Then there's **Commitment Issues**, which does it for your GitHub. Type your username and it turns your commits into a story you tap through. You find out your attachment style, your GitHub's age and which project still misses you, then you get your open issues for 2027. Things you built that never made it to GitHub can go in too.
+
+![Six screens from my year in Commitment Issues](docs/screens.jpg)
 
 ## The Solana part
 
-Anyone can make a New Year's promise. The problem is that by March you can pretend you never did.
+**On my page you vote.** I have eight things open and I'd pick the easy one, so everyone who reads my session picks for me. I run the site, so if I kept the votes I could lose a few. Each vote is a memo on Solana, signed by the site, and nobody can delete one, me included. Your browser reads them straight from Solana, checks every signature and counts them itself. On January 31 I start on the winner.
+
+**In Commitment Issues you promise.** Anyone can make a New Year's promise. The problem is that by March you can pretend you never did.
 
 When you promise to close an issue, the site writes a fingerprint of that promise to Solana with the date. Your link opens a page that reads the fingerprint straight from Solana, checks it still matches, then reads your 2027 commits and tells you if you kept it. I can't change it and neither can you.
 
@@ -24,6 +30,8 @@ Only the fingerprint goes on chain, so your name and your promise stay off it. Y
 
 ## Where things are
 
+- `valerie/` is my session. `session.js` is everything Bill says, `git.js` reads my commits and `art.js` has the drawings
+- `src/data/votes.js` counts the votes and `api/vote.js` writes them
 - `src/data/engine.js` turns commits into gaps, streaks, projects and a character
 - `src/data/love.js` works out your attachment style, your GitHub's age and your ex
 - `src/data/dating.js` finds your type on paper, your bombshell and everyone you were seeing on the side

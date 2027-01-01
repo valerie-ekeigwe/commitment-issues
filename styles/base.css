@@ -92,6 +92,7 @@ svg {
   cursor: default;
 }
 .line {
+  color: inherit;
   min-height: 48px;
   text-decoration: underline;
   text-decoration-thickness: 3px;

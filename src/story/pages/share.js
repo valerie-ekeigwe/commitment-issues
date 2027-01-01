@@ -29,6 +29,7 @@ export function share(year) {
           <div class="row">
             <button type="button" class="act size">Show LinkedIn size</button>
             <button type="button" class="line again">Start again</button>
+            ${state.demo ? '<a class="line" href="/valerie">Read my therapy notes</a>' : ''}
           </div>
         </div>
         <img class="card" alt="${who}, your 2026 and your attachment style">

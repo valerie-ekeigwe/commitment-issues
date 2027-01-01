@@ -1,5 +1,4 @@
 import { $ } from '../lib/dom.js';
-import { play } from '../lib/sound.js';
 import { esc } from '../lib/words.js';
 import { STAGES, state } from '../state.js';
 
@@ -24,7 +23,6 @@ function change(e) {
   const thing = state.things[i];
   if (what === 'skip') thing.skip = !thing.skip;
   else thing.stage = (thing.stage + 1) % STAGES.length;
-  play('click', 0.6, 1 + thing.stage * 0.1);
   showThings();
   $(`[data-do="${what}"][data-i="${i}"]`).focus();
 }
@@ -41,7 +39,6 @@ function add(e) {
   }
   state.things.push({ name, art: 'box', stage: 1 });
   showThings();
-  play('pop');
 }
 
 export function wireExtra() {

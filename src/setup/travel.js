@@ -1,5 +1,4 @@
 import { $, $$, SPRING, animate, calm, isTall, slideIn } from '../lib/dom.js';
-import { play } from '../lib/sound.js';
 import { fit } from '../art/draw.js';
 import { flows } from '../story/flow.js';
 
@@ -37,10 +36,8 @@ export async function go(room, event) {
     for (const name of Object.keys(ROOMS)) $('#' + name).hidden = name !== room;
     fit(next);
   };
-  play('whoosh', 0.5);
-  if (room === 'extra') await flows.coat({ play, swap });
+  if (room === 'extra') await flows.coat({ swap });
   else await squares(ROOMS[room], event?.clientX || innerWidth / 2, event?.clientY || innerHeight / 2, swap);
-  play('thud', 0.4);
   if (room === 'issue' || room === 'read') return;
   $$('h2, .pick, li, .r > .fig, form', next).forEach((el, i) =>
     animate(el, slideIn(0, 26), 300, SPRING, i * 35),

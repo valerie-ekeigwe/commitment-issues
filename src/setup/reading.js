@@ -1,5 +1,4 @@
 import { $, animate, isTall, wait } from '../lib/dom.js';
-import { play } from '../lib/sound.js';
 import { esc, many, number } from '../lib/words.js';
 import { put } from '../art/draw.js';
 import { readYear } from '../data/engine.js';
@@ -43,7 +42,6 @@ export async function readOutLoud(e) {
         ? `<i>+${number(r.added)}</i><u>-${number(r.deleted)}</u>`
         : `<i>${many(r.commits, 'commit')}</i>`,
     );
-    play('click', 0.6, 0.8 + Math.min(0.6, seen / 200));
     seen += r.commits;
     $('#progress').textContent = seen;
     await wait(repos.length > 12 ? 140 : 230);
@@ -55,7 +53,6 @@ export async function readOutLoud(e) {
   }
   for (const t of kept()) {
     write(t.name, "<span>isn't on GitHub</span>");
-    play('pop', 0.4);
     await wait(190);
   }
   await wait(600);

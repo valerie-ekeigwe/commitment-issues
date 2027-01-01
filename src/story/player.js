@@ -1,5 +1,4 @@
 import { $, $$, asLanded, calm, isTall } from '../lib/dom.js';
-import { play } from '../lib/sound.js';
 import { ART } from '../art/characters.js';
 import { fit } from '../art/draw.js';
 import { between, flows, hurry } from './flow.js';
@@ -55,13 +54,12 @@ async function step(by) {
   const now = draw(to);
   const flow = by < 0 ? 'back' : between(from, pages[to].key);
   try {
-    await flows[flow]({ old, ...now, play, glove: ART.glove, name: pages[to].name });
+    await flows[flow]({ old, ...now, glove: ART.glove, name: pages[to].name });
   } finally {
     for (const el of [...$('#pages').children]) if (el !== now.next) el.remove();
     now.next.style.zIndex = '';
     moving = false;
   }
-  play('thud', 0.3);
   if (queued) {
     const again = queued;
     queued = 0;

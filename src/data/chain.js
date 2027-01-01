@@ -1,7 +1,5 @@
 const RPC = 'https://api.devnet.solana.com';
 
-export const explorer = (signature) => `https://explorer.solana.com/tx/${signature}?cluster=devnet`;
-
 // asks Solana directly, so you don't have to trust this site
 export async function readMemo(signature) {
   const res = await fetch(RPC, {

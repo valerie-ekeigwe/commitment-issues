@@ -88,3 +88,9 @@ body {
     height: calc(var(--u) * 30);
   }
 }
+#promise .line {
+  display: inline-grid;
+  align-items: center;
+  margin-left: calc(var(--u) * 2);
+  color: inherit;
+}

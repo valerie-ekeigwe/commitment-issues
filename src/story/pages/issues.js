@@ -1,7 +1,8 @@
 import { $, $$, animate, slideIn } from '../../lib/dom.js';
+import { play } from '../../lib/sound.js';
+import { copyButton } from '../../lib/copy.js';
 import { esc, many, number } from '../../lib/words.js';
 import { figure } from '../../art/draw.js';
-import { explorer } from '../../data/chain.js';
 import { packPromise } from '../../data/promises.js';
 import { kept, state } from '../../state.js';
 
@@ -47,14 +48,26 @@ function findIssues(year) {
   return all.length ? all.slice(0, 3) : [['rest', "I couldn't find any issues", 'Take a day off.']];
 }
 
+const WHY = {
+  slow: "That's a lot of promises. Try again in ten minutes.",
+  'not-you': "You're signed in as someone else, and you can't make promises for them.",
+  solana: "Solana didn't answer, so nothing was saved. Try again.",
+};
+
 async function lockIn(ids) {
+  const as = state.data.login;
   const res = await fetch('/api/promise', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ login: state.data.login, ids }),
+    body: JSON.stringify({ as, ids }),
   });
-  if (!res.ok) throw new Error(res.status === 429 ? 'slow' : 'solana');
-  return res.json();
+  if (res.ok) return res.json();
+  const { error } = await res.json().catch(() => ({}));
+  if (error === 'signin') {
+    location.href = `/api/login?promise=${ids}&as=${as}`;
+    return new Promise(() => {});
+  }
+  throw new Error(error);
 }
 
 export function issues(year) {
@@ -71,7 +84,7 @@ export function issues(year) {
       <div class="iss">${found.map(row).join('')}</div>
       <div class="seal">
         <button type="button" class="act" disabled>Make it official</button>
-        <p role="status">This saves your promise on Solana with today's date. Nobody can edit or delete it after that, including you.</p>
+        <p role="status">You sign in with GitHub so nobody can promise for you. Then it's saved on Solana with today's date, and nobody can change it, including you.</p>
       </div>
       <div class="fig wide-only">${figure('front')}</div>`,
     enter(el) {
@@ -91,18 +104,17 @@ export function issues(year) {
       seal.onclick = async () => {
         seal.disabled = true;
         for (const b of rows) b.disabled = true;
-        note.textContent = 'Saving your promise to Solana.';
+        note.textContent = 'Saving your promise.';
         try {
           const promise = await lockIn(chosen());
-          seal.textContent = 'Saved';
-          note.innerHTML = `Keep <a href="promise.html#${packPromise(promise)}">this link</a> so you can check how you're doing later. You can also <a href="${explorer(promise.signature)}" target="_blank" rel="noopener">see it on Solana</a>.`;
+          play('stamp', 0.7);
+          const link = new URL(`promise.html#${packPromise(promise)}`, location.href).href;
+          seal.replaceWith(copyButton(link));
+          note.textContent = "It's official. Keep this link and open it in March to see how you're doing.";
         } catch (error) {
           for (const b of rows) b.disabled = false;
           seal.disabled = false;
-          note.textContent =
-            error.message === 'slow'
-              ? "That's a lot of promises. Try again in ten minutes."
-              : "Solana didn't answer, so nothing was saved. Try again.";
+          note.textContent = WHY[error.message] || WHY.solana;
         }
       };
     },

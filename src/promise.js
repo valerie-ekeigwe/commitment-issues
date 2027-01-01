@@ -1,7 +1,8 @@
 import { $, animate, popUp } from './lib/dom.js';
 import { esc } from './lib/words.js';
 import { put } from './art/draw.js';
-import { explorer, readMemo } from './data/chain.js';
+import { copyButton } from './lib/copy.js';
+import { readMemo } from './data/chain.js';
 import { readYear } from './data/engine.js';
 import { newestCommits } from './data/github.js';
 import { PROMISES, YEAR, checkPromise, fingerprint, unpackPromise } from './data/promises.js';
@@ -17,20 +18,20 @@ const showGoals = (results) => {
     .join('');
 };
 
+const fresh = location.search === '?new';
 const longDate = (ms) => new Date(ms).toLocaleString('en-CA', { dateStyle: 'long', timeStyle: 'short' });
 
 // is the fingerprint on Solana the same as the one this link makes?
 async function prove(promise) {
-  const link = `<a href="${explorer(promise.signature)}" target="_blank" rel="noopener">See it on Solana</a>`;
   try {
     const memo = await readMemo(promise.signature);
     if (!memo)
-      return `Solana has no record of this promise. It was saved on the test network, which gets wiped sometimes.`;
+      return "I can't find this promise on Solana any more. It was saved on the test network, which gets wiped sometimes.";
     if (!memo.memos.includes(await fingerprint(promise)))
-      return `Someone changed this link. It doesn't match the promise saved on Solana. ${link}.`;
-    return `This was saved on ${longDate(memo.when)} and nobody has changed it. ${link}.`;
+      return "Someone changed this link. It doesn't match the promise that was saved.";
+    return `Saved on Solana on ${longDate(memo.when)}. Nobody has changed it since.`;
   } catch {
-    return `I couldn't reach Solana just now. ${link}.`;
+    return "I couldn't check the date just now.";
   }
 }
 
@@ -40,7 +41,7 @@ async function check(promise) {
     const results = checkPromise(promise, year);
     showGoals(results);
     const broken = results.filter((r) => r.kept === false).length;
-    $('#title').textContent = broken ? 'We need to talk.' : `You're doing well.`;
+    if (!fresh) $('#title').textContent = broken ? 'We need to talk.' : `You're doing well.`;
   } catch {
     $('#title').textContent = "GitHub didn't answer. Try again in a minute.";
   }
@@ -55,9 +56,10 @@ async function start() {
     $('#proof').textContent = 'Part of the link is missing. Copy the whole thing and try again.';
     return;
   }
-  $('#title').innerHTML = `Let's see how ${esc(promise.login)} is doing.`;
+  $('#title').innerHTML = fresh ? "It's official." : `Let's see how ${esc(promise.login)} is doing.`;
+  $('.words .line').before(copyButton(location.origin + location.pathname + location.hash));
   showGoals(promise.ids.map((id) => ({ goal: PROMISES[id].goal })));
-  prove(promise).then((text) => ($('#proof').innerHTML = text));
+  prove(promise).then((text) => ($('#proof').textContent = text));
   check(promise);
 }
 

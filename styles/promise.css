@@ -22,7 +22,7 @@ body {
   overflow-wrap: anywhere;
 }
 #goals {
-  margin: calc(var(--u) * 3) 0;
+  margin: calc(var(--u) * 0.8) 0 calc(var(--u) * 2.4);
   border-bottom: 5px solid var(--ink);
 }
 #goals li {
@@ -57,7 +57,7 @@ body {
 }
 #proof {
   max-width: 52ch;
-  margin-bottom: calc(var(--u) * 3);
+  margin-bottom: calc(var(--u) * 2);
 }
 #proof a {
   color: inherit;
@@ -91,6 +91,34 @@ body {
 #promise .line {
   display: inline-grid;
   align-items: center;
-  margin-left: calc(var(--u) * 2);
   color: inherit;
+}
+#witnesses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 3);
+}
+#witnesses:not(:empty) {
+  margin-bottom: calc(var(--u) * 2);
+}
+/* signed on the line */
+#witnesses b {
+  display: block;
+  border-bottom: 4px solid var(--ink);
+  padding: 0 calc(var(--u) * 2) 2px 0;
+  font-size: calc(var(--u) * 3.4);
+  font-weight: 900;
+  font-stretch: 60%;
+  margin-bottom: 8px;
+  rotate: -1deg;
+}
+#sign:not(:empty) {
+  margin-bottom: calc(var(--u) * 2);
+}
+#promise .act {
+  margin: 0 calc(var(--u) * 1) calc(var(--u) * 1) 0;
+}
+#whose {
+  margin-top: calc(var(--u) * 2);
+  font-size: calc(var(--u) * 2.3);
 }

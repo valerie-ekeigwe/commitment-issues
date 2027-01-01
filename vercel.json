@@ -29,6 +29,12 @@
     "api/public.js": {
       "maxDuration": 60
     },
+    "api/witness.js": {
+      "maxDuration": 30
+    },
+    "api/callback.js": {
+      "maxDuration": 30
+    },
     "api/promise.js": {
       "maxDuration": 30
     }

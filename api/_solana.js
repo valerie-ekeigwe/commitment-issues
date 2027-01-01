@@ -1,4 +1,5 @@
 import {
+  AccountRole,
   appendTransactionMessageInstruction,
   createKeyPairSignerFromPrivateKeyBytes,
   createSolanaRpc,
@@ -21,7 +22,18 @@ const getSigner = () =>
   createKeyPairSignerFromPrivateKeyBytes(new Uint8Array(keyFor('solana devnet wallet')));
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
-export async function signMemo(memo, signer, blockhash) {
+// sends nothing to ourselves, with the tag attached. it's how solana lets you find a transaction later
+const tagged = (signer, tag) => ({
+  programAddress: '11111111111111111111111111111111',
+  accounts: [
+    { address: signer.address, role: AccountRole.WRITABLE_SIGNER, signer },
+    { address: signer.address, role: AccountRole.WRITABLE },
+    { address: tag, role: AccountRole.READONLY },
+  ],
+  data: new Uint8Array([2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+});
+
+export async function signMemo(memo, signer, blockhash, tag) {
   const message = pipe(
     createTransactionMessage({ version: 0 }),
     (m) => setTransactionMessageFeePayerSigner(signer, m),
@@ -31,6 +43,7 @@ export async function signMemo(memo, signer, blockhash) {
         getAddMemoInstruction({ memo }, { programAddress: LEGACY_MEMO_PROGRAM_ADDRESS_V3 }),
         m,
       ),
+    (m) => (tag ? appendTransactionMessageInstruction(tagged(signer, tag), m) : m),
   );
   return signTransactionMessageWithSigners(message);
 }
@@ -41,11 +54,11 @@ export async function wallet() {
   return { address, sol: Number(value) / Number(SOL), network: 'devnet' };
 }
 
-export async function writeMemo(memo) {
+export async function writeMemo(memo, tag) {
   const rpc = connect();
   const signer = await getSigner();
   const { value: blockhash } = await rpc.getLatestBlockhash().send();
-  const transaction = await signMemo(memo, signer, blockhash);
+  const transaction = await signMemo(memo, signer, blockhash, tag);
   const signature = getSignatureFromTransaction(transaction);
   await rpc.sendTransaction(getBase64EncodedWireTransaction(transaction), { encoding: 'base64' }).send();
 

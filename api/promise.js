@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import { fingerprint, validIds } from '../src/data/promises.js';
 import { limiter } from './_limit.js';
-import { readCookie, siteUrl } from './_session.js';
+import { fromOurSite, whoIsSignedIn } from './_session.js';
 import { wallet, writeMemo } from './_solana.js';
 
 const tooMany = limiter(5);
@@ -26,18 +26,16 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'GET') return showWallet(res);
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
-  const from = req.headers.origin;
-  if (from !== `https://${req.headers.host}` && from !== siteUrl())
-    return res.status(403).json({ error: 'origin' });
+  if (!fromOurSite(req)) return res.status(403).json({ error: 'origin' });
 
-  const me = readCookie(req, 'ci_me');
+  const me = whoIsSignedIn(req);
   const { as, ids } = req.body || {};
   if (!validIds(ids)) return res.status(400).json({ error: 'promise' });
-  if (!me || me.until < Date.now()) return res.status(401).json({ error: 'signin' });
-  if (String(as).toLowerCase() !== me.login.toLowerCase()) return res.status(403).json({ error: 'not-you' });
+  if (!me) return res.status(401).json({ error: 'signin' });
+  if (String(as).toLowerCase() !== me.toLowerCase()) return res.status(403).json({ error: 'not-you' });
   if (tooMany(req)) return res.status(429).json({ error: 'slow' });
   try {
-    res.status(200).json(await makePromise({ login: me.login, ids }));
+    res.status(200).json(await makePromise({ login: me, ids }));
   } catch (error) {
     console.error('promise failed:', error.message);
     res.status(502).json({ error: 'solana' });

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  address,
   createKeyPairSignerFromPrivateKeyBytes,
   generateKeyPairSigner,
   getSignatureFromTransaction,
@@ -9,6 +10,9 @@ import {
 import { FailedTransactionMetadata, LiteSVM } from 'litesvm';
 import { signMemo } from '../api/_solana.js';
 import { keyFor, seal } from '../api/_session.js';
+import { witness } from '../api/witness.js';
+import { findWitnesses } from '../src/data/chain.js';
+import { hideName, readName, witnessAddress } from '../src/data/witness.js';
 import handler, { makePromise } from '../api/promise.js';
 import { newestCommits } from '../src/data/github.js';
 import {
@@ -125,4 +129,42 @@ test('a promise is checked against 2027, never last year', async () => {
   await newestCommits('me', YEAR);
   assert.ok(asked.some((u) => u.includes('author-date:2027-01-01..2027-12-31')));
   assert.ok(!asked.some((u) => u.includes('/api/public')));
+});
+
+test('a witness can be found again, but only with the link', async () => {
+  const promise = { login: 'me', ids: ['gap'], made, salt: 'a'.repeat(32), signature: SIGNATURE };
+  const svm = new LiteSVM();
+  const signer = await generateKeyPairSigner();
+  svm.airdrop(signer.address, lamports(1_000_000_000n));
+  const tag = await witnessAddress(promise);
+  const blockhash = { blockhash: svm.latestBlockhash(), lastValidBlockHeight: 1000n };
+  const tx = await signMemo(await hideName(promise, 'my-friend'), signer, blockhash, address(tag));
+  const result = svm.sendTransaction(tx);
+  assert.ok(!(result instanceof FailedTransactionMetadata), String(result));
+  const logs = result.logs().join('\n');
+  assert.ok(!logs.includes('my-friend'));
+  assert.equal(await readName(promise, logs), 'my-friend');
+  assert.equal(await readName({ ...promise, salt: 'b'.repeat(32) }, logs), null);
+  assert.equal(await readName({ ...promise, signature: '4'.repeat(88) }, logs), null);
+});
+
+test("you can't witness your own promise", async () => {
+  assert.equal(await witness({ login: 'Me', ids: ['gap'], made, signature: SIGNATURE }, 'me'), 'yourself');
+});
+
+test('witnesses somebody else paid for are ignored', async () => {
+  const promise = { login: 'me', ids: ['gap'], made, salt: 'a'.repeat(32), signature: SIGNATURE };
+  const memo = { real: await hideName(promise, 'my-friend'), fake: await hideName(promise, 'not-real') };
+  globalThis.fetch = (_, { body }) => {
+    const { method, params } = JSON.parse(body);
+    const tx = (key) => ({
+      blockTime: 1,
+      meta: { logMessages: [`Program log: Memo (len 9): "${memo[key]}"`] },
+      transaction: { message: { accountKeys: [{ pubkey: key === 'real' ? 'OURS' : 'THEIRS' }] } },
+    });
+    const list = [{ signature: 'real' }, { signature: 'fake' }];
+    const result = method === 'getSignaturesForAddress' ? list : tx(params[0]);
+    return Promise.resolve({ ok: true, json: () => Promise.resolve({ result }) });
+  };
+  assert.deepEqual(await findWitnesses(promise, 'OURS'), [{ login: 'my-friend', when: 1000 }]);
 });

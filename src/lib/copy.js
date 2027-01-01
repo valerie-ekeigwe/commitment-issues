@@ -3,7 +3,7 @@ export function copyButton(link) {
   const button = Object.assign(document.createElement('button'), {
     type: 'button',
     className: 'act',
-    textContent: 'Copy my link',
+    textContent: 'Copy the link',
   });
   button.onclick = async () => {
     try {

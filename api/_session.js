@@ -64,3 +64,11 @@ export async function cancel(token) {
     console.error('token not cancelled:', error.message);
   }
 }
+
+export function whoIsSignedIn(req) {
+  const me = readCookie(req, 'ci_me');
+  return me && me.until > Date.now() ? me.login : null;
+}
+
+export const fromOurSite = (req) =>
+  req.headers.origin === `https://${req.headers.host}` || req.headers.origin === siteUrl();

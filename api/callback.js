@@ -1,5 +1,6 @@
-import { packPromise } from '../src/data/promises.js';
+import { packPromise, unpackPromise } from '../src/data/promises.js';
 import { makePromise } from './promise.js';
+import { witness } from './witness.js';
 import { callbackUrl, cancel, cookie, readCookie, redirect, seal } from './_session.js';
 
 const DAY = 86400;
@@ -38,6 +39,18 @@ async function keepWord({ ids, as }, login) {
   }
 }
 
+// signs someone in as a witness and sends them back to the promise
+async function stepUp(packed, login) {
+  let problem;
+  try {
+    problem = await witness(unpackPromise(packed), login);
+  } catch (error) {
+    console.error('witness failed:', error.message);
+    problem = 'solana';
+  }
+  return `/promise.html?${problem || 'witnessed'}#${packed}`;
+}
+
 export default async function callback(req, res) {
   const { code, state } = Object.fromEntries(new URL(req.url, 'http://x').searchParams);
   const saved = readCookie(req, 'ci_login');
@@ -49,8 +62,9 @@ export default async function callback(req, res) {
     if (!token) return failed();
     const login = await whoIs(token);
     const me = cookie('ci_me', seal({ login, until: Date.now() + DAY * 1000 }), DAY);
-    if (saved.promise) await cancel(token);
+    if (saved.promise || saved.witness) await cancel(token);
     if (saved.promise) return redirect(res, await keepWord(saved.promise, login), [clear, me]);
+    if (saved.witness) return redirect(res, await stepUp(saved.witness, login), [clear, me]);
     redirect(res, '/#mine', [clear, me, cookie('ci_session', seal({ token, until: Date.now() + 6e5 }), 600)]);
   } catch (error) {
     console.error('sign-in failed:', error.message);

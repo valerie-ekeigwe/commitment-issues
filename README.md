@@ -43,4 +43,4 @@ It works with no setup, but only reads your newest 900 public commits. For every
 - `GITHUB_TOKEN` is a fine-grained token with public repositories, read-only
 - `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` come from a GitHub App that can read Contents and Metadata. Its callback is `/api/callback`, and "Request user authorization during installation" is on
 
-The Solana test wallet is made from the client secret, so it needs no key of its own. Open `/api/promise` to see its address and balance. If it's empty, top it up at faucet.solana.com.
+The Solana test wallet is made from the client secret, so it needs no key of its own. Open `/api/promise` to see its address and balance. Top it up once at faucet.solana.com. One test SOL pays for about 200,000 promises.

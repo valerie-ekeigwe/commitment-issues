@@ -5,7 +5,6 @@ import {
   createTransactionMessage,
   getBase64EncodedWireTransaction,
   getSignatureFromTransaction,
-  lamports,
   pipe,
   setTransactionMessageFeePayerSigner,
   setTransactionMessageLifetimeUsingBlockhash,
@@ -16,7 +15,6 @@ import { getAddMemoInstruction, LEGACY_MEMO_PROGRAM_ADDRESS_V3 } from '@solana-p
 
 const RPC = 'https://api.devnet.solana.com';
 const SOL = 1_000_000_000n;
-const LOW = SOL / 100n;
 
 const connect = () => createSolanaRpc(process.env.SOLANA_RPC || RPC);
 const getSigner = () =>
@@ -43,22 +41,9 @@ export async function wallet() {
   return { address, sol: Number(value) / Number(SOL), network: 'devnet' };
 }
 
-// devnet SOL is free, so the wallet asks for more when it runs low
-async function topUp(rpc, address) {
-  const { value: balance } = await rpc.getBalance(address).send();
-  if (balance > LOW) return;
-  await rpc.requestAirdrop(address, lamports(SOL)).send();
-  for (let i = 0; i < 15; i++) {
-    await sleep(800);
-    if ((await rpc.getBalance(address).send()).value > LOW) return;
-  }
-  throw new Error(`${address} is empty`);
-}
-
 export async function writeMemo(memo) {
   const rpc = connect();
   const signer = await getSigner();
-  await topUp(rpc, signer.address);
   const { value: blockhash } = await rpc.getLatestBlockhash().send();
   const transaction = await signMemo(memo, signer, blockhash);
   const signature = getSignatureFromTransaction(transaction);

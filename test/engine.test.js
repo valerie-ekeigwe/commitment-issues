@@ -75,3 +75,31 @@ test('finds the day you deleted the most', () => {
   );
   assert.deepEqual(y.clearout, { day: '2026-01-02', deleted: 400, name: 'a' });
 });
+
+// six made-up people who each do one thing more than everyone else
+test('different people get different characters', () => {
+  const days = (n, every, hour = 12) =>
+    Array.from({ length: n }, (_, i) => new Date(Date.UTC(2026, 0, 1 + i * every, hour)).toISOString());
+  const who = (repos, commits, all = false) =>
+    readYear(
+      year(
+        repos,
+        commits.map(([at, r], i) => [at, r, 1, 0, `n${i}`]),
+      ),
+      all,
+    ).scores[0][0];
+  const many = (n, more) =>
+    Object.fromEntries(Array.from({ length: n }, (_, i) => [`r${i}`, repo(`r${i}`, more)]));
+  const spread = (list, n) => list.map((at, i) => [at, `r${i % n}`]);
+  const old = { isNew: false };
+
+  assert.equal(
+    who(many(4, old), spread(['2026-01-05T12:00:00Z', '2026-08-05T12:00:00Z'], 4)),
+    'The Vanisher',
+  );
+  assert.equal(who(many(30), spread(days(60, 5), 30)), 'Serial Starter');
+  assert.equal(who(many(6, old), spread(days(60, 5, 2), 6)), 'Night Shift');
+  assert.equal(who(many(1, old), spread(days(60, 5), 1)), 'Lifer');
+  assert.equal(who(many(8, old), spread(days(300, 1), 8)), 'Clockwork');
+  assert.equal(who(many(8, { private: true, isNew: false }), spread(days(60, 5), 8), true), 'Secret Builder');
+});

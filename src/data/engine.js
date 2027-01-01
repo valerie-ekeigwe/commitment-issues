@@ -3,7 +3,11 @@ const ROBOT_REPEATS = 20;
 const HUGE_COMMIT = 20000;
 
 const sum = (list, pick) => list.reduce((total, x) => total + pick(x), 0);
-const clamp = (x) => Math.max(1, Math.min(99, Math.round(x)));
+// 50 means you're like most people. the further you get from that, the slower it climbs
+const against = (typical, x) => {
+  const r = (x / typical) ** 2;
+  return Math.max(1, Math.min(99, Math.round((100 * r) / (1 + r))));
+};
 const most = (counts) => Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
 
 function localTime(tz) {
@@ -142,12 +146,12 @@ export function readYear(data, includePrivate) {
     });
 
   const scores = [
-    ['The Vanisher', clamp(gap.days / 1.6)],
-    ['Secret Builder', clamp((hidden / (repos.length || 1)) * 100)],
-    ['Serial Starter', clamp(started.length * 5.6)],
-    ['Night Shift', clamp((night / Math.max(20, total)) * 200)],
-    ['Lifer', clamp(((top?.commits.length || 0) / Math.max(20, total)) * 100)],
-    ['Clockwork', clamp(active.length / 3.65)],
+    ['The Vanisher', against(60, gap.days)],
+    ['Secret Builder', against(0.5, hidden / (repos.length || 1))],
+    ['Serial Starter', against(14, started.length)],
+    ['Night Shift', against(0.2, night / Math.max(20, total))],
+    ['Lifer', against(0.5, (top?.commits.length || 0) / Math.max(20, total))],
+    ['Clockwork', against(90, active.length)],
   ].sort((a, b) => b[1] - a[1]);
 
   return {

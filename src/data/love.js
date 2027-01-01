@@ -58,18 +58,13 @@ const STYLES = {
 export function attachment(year) {
   const clingy = [...year.active].sort((a, b) => year.days[b].length - year.days[a].length)[0];
   const most = year.days[clingy].length;
+  const steady = year.active.length >= 120 && year.gap.days <= 21;
   const leaves = year.gap.days >= 45;
-  const clings = most >= 12;
-  const kind =
-    leaves && clings
-      ? 'both'
-      : leaves
-        ? 'avoidant'
-        : clings
-          ? 'anxious'
-          : year.active.length < 20
-            ? 'quiet'
-            : 'secure';
+  const clings = most >= 12 && most / year.commits.length >= 0.08;
+  let kind = year.active.length < 20 ? 'quiet' : 'secure';
+  if (clings) kind = 'anxious';
+  if (leaves) kind = clings ? 'both' : 'avoidant';
+  if (steady) kind = 'secure';
   return { kind, ...STYLES[kind], clingy, most };
 }
 

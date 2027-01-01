@@ -10,7 +10,8 @@ import { FailedTransactionMetadata, LiteSVM } from 'litesvm';
 import { signMemo } from '../api/_solana.js';
 import { keyFor } from '../api/_session.js';
 import handler, { makePromise } from '../api/promise.js';
-import { checkPromise, fingerprint, packPromise, unpackPromise, validIds } from '../src/data/promises.js';
+import { newestCommits } from '../src/data/github.js';
+import { YEAR, checkPromise, fingerprint, packPromise, unpackPromise, validIds } from '../src/data/promises.js';
 
 const SIGNATURE = '5'.repeat(88);
 const quiet = { active: [], night: 0, message: undefined };
@@ -94,4 +95,16 @@ test('only takes promises from the site itself', async () => {
     res,
   );
   assert.equal(res.code, 400);
+});
+
+test('a promise is checked against 2027, never last year', async () => {
+  const asked = [];
+  globalThis.fetch = (url) => {
+    asked.push(decodeURIComponent(url));
+    const body = url.includes('/search/') ? { total_count: 0, items: [] } : [];
+    return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(body) });
+  };
+  await newestCommits('me', YEAR);
+  assert.ok(asked.some((u) => u.includes('author-date:2027-01-01..2027-12-31')));
+  assert.ok(!asked.some((u) => u.includes('/api/public')));
 });

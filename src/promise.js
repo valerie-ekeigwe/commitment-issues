@@ -3,7 +3,7 @@ import { esc } from './lib/words.js';
 import { put } from './art/draw.js';
 import { explorer, readMemo } from './data/chain.js';
 import { readYear } from './data/engine.js';
-import { publicYear } from './data/github.js';
+import { newestCommits } from './data/github.js';
 import { PROMISES, YEAR, checkPromise, fingerprint, unpackPromise } from './data/promises.js';
 
 const MARK = { true: 'Going well', false: 'Broken', null: 'Ask yourself' };
@@ -36,7 +36,7 @@ async function prove(promise) {
 
 async function check(promise) {
   try {
-    const year = readYear(await publicYear(promise.login, YEAR), false);
+    const year = readYear(await newestCommits(promise.login, YEAR), false);
     const results = checkPromise(promise, year);
     showGoals(results);
     const broken = results.filter((r) => r.kept === false).length;

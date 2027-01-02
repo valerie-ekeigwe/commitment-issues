@@ -66,6 +66,7 @@ export function session(commits, year, tall) {
           <p class="cmd">git commit -m</p>
           <p class="big">"valerie<br>is seeing<br>someone"</p>
           <p class="sum">He's a therapist and an engineer.<br>He read all her commits before she sat down.</p>
+          <a class="yours" href="/">Or try it on your own GitHub</a>
         </div>
         <div class="fig">${therapist}</div>
       </div>`,
@@ -345,8 +346,8 @@ export function session(commits, year, tall) {
     html: `
       <p class="label">That's our time.</p>
       <p class="big">Next patient</p>
-      ${reply('I made a version for your GitHub. You can all try it.')}
-      <a class="act" href="/">Try yours</a>
+      ${reply('You can try a version of Commitment Issues for your GitHub.')}
+      <a class="act" href="/">Try it on your GitHub</a>
       <div class="chair">${thing('box')}</div>`,
     enter: talk,
   };

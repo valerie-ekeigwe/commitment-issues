@@ -10,9 +10,15 @@
 
 I started a lot of things in 2026 and finished almost none of them, so I went to therapy about it. My therapist is the spy from Commitment Issues. He's an engineer, so he reads my git log and asks about my dating life. He brings up the 67 minutes between my last commit to one project and my first commit to the next, the 159 days I pushed nothing, and the four projects I put on GitHub at 1:38 AM on Christmas.
 
-Then I undo the buttons on his coat and he tells me I'm anxious avoidant, except it depends which project I'm with.
+He keeps my year in a filing cabinet with three drawers.
 
-The times and counts come from my real commits in `demo/valerie.json`. The answers are mine.
+- **GitHub** has every commit, the projects I left and the 159 days
+- **Music** is my Apple Music Replay. Nine number one artists in eleven months, and 2,875 minutes of music while GitHub got nothing
+- **LinkedIn** is where he finds out I had three jobs
+
+He ticks off signs I'm an avoidant as he goes. By the last drawer he has all six. Then I undo the buttons on his coat and he tells me I'm anxious avoidant, except it depends which project I'm with.
+
+The times and counts come from my real commits in `demo/valerie.json`. The music is in `valerie/taste.js`, copied from my Replay for January to November. The answers are mine.
 
 Then there's **Commitment Issues**, which does it for your GitHub. Type your username and it turns your commits into a story you tap through. You find out your attachment style, your GitHub's age and which project still misses you, then you get your open issues for 2027. Things you built that never made it to GitHub can go in too.
 
@@ -32,7 +38,7 @@ Only the fingerprint goes on chain, so your name and your promise stay off it. Y
 
 ## Where things are
 
-- `valerie/` is my session. `session.js` has the screens, `git.js` reads my commits and `vote.js` is the homework. It runs on the same player as the app
+- `valerie/` is my session. `session.js` has the screens, `cabinet.js` is the drawers, `music.js` and `work.js` are what's in them, `notes.js` is his list, `changes.js` gets you from one drawer to the next, `git.js` reads my commits and `vote.js` is the homework. It runs on the same player as the app
 - `src/data/votes.js` counts the votes and `api/vote.js` writes them
 - `src/data/engine.js` turns commits into gaps, streaks, projects and a character
 - `src/data/love.js` works out your attachment style, your GitHub's age and your ex

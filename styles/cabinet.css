@@ -227,26 +227,27 @@
   position: absolute;
   z-index: 1;
   right: calc(var(--u) * 6);
-  top: 50%;
+  top: 46%;
+  width: calc(var(--u) * 29);
   font-size: calc(var(--u) * 3.6);
 }
 .pg-situation h2,
-.pg-skips h2,
+.pg-roster h2,
 .pg-films h2,
 .pg-shows h2 {
   max-width: none;
 }
-:is(.pg-toxic, .pg-twoam, .pg-genre, .pg-soft, .pg-repeat, .pg-breakup) .side {
+:is(.pg-toxic, .pg-heartbreak, .pg-genre, .pg-soft, .pg-repeat, .pg-breakup) .side {
   max-width: calc(var(--u) * 46);
   padding-top: calc(var(--u) * 4);
 }
-:is(.pg-toxic, .pg-twoam, .pg-genre, .pg-soft, .pg-repeat, .pg-breakup) h2 {
+:is(.pg-toxic, .pg-heartbreak, .pg-genre, .pg-soft, .pg-repeat, .pg-breakup) h2 {
   font-size: calc(var(--u) * 7);
 }
 :is(.pg-toxic, .pg-repeat) .sub {
   color: var(--pk);
 }
-:is(.pg-twoam, .pg-breakup) .sub {
+:is(.pg-heartbreak, .pg-breakup) .sub {
   color: #ffc24a;
 }
 .stack div {
@@ -266,7 +267,7 @@
   box-shadow: inset calc(var(--u) * -4) calc(var(--u) * 1.6) 0 0 var(--cr);
   rotate: -50deg;
 }
-.pg-twoam .prop {
+.pg-heartbreak .prop {
   top: 66%;
   width: calc(var(--u) * 30);
   rotate: -6deg;
@@ -296,14 +297,14 @@
   font-stretch: 78%;
   line-height: 1;
 }
-.pg-skips .huge {
+.pg-roster .huge {
   color: #d9341a;
-  margin: calc(var(--u) * 6) 0 calc(var(--u) * 3);
+  margin: 0 0 calc(var(--u) * 3);
   min-height: 1.8em;
   display: flex;
   align-items: center;
 }
-.pg-skips .sub {
+.pg-roster .sub {
   margin-top: calc(var(--u) * 2);
 }
 .three {
@@ -385,10 +386,10 @@
   translate: 7px 0;
   rotate: 4deg;
 }
-.pg-clingy .label {
+.pg-player .label {
   font-size: calc(var(--u) * 2.9);
 }
-.pg-clingy .huge {
+.pg-player .huge {
   font-size: calc(var(--u) * 12);
   margin: calc(var(--u) * 1.4) 0;
 }
@@ -422,6 +423,74 @@
   margin-right: calc(var(--u) * 1.6);
 }
 
+.plays .hot {
+  height: 86%;
+}
+.plays i:not(.hot) {
+  height: 4%;
+}
+.month {
+  margin-top: calc(var(--u) * 4);
+  font-size: calc(var(--u) * 3.4);
+  font-weight: 900;
+}
+.pg-rebound .old {
+  top: 30%;
+  rotate: -5deg;
+  width: calc(var(--u) * 29);
+  transform: translate(-38%, 62%) rotate(-16deg);
+}
+.pg-rebound .new {
+  top: 28%;
+  width: calc(var(--u) * 31);
+}
+.pg-rebound .side {
+  max-width: calc(var(--u) * 46);
+}
+.pg-cheating h2 {
+  max-width: none;
+}
+.evenings {
+  position: absolute;
+  inset: auto calc(var(--u) * 6) calc(var(--u) * 6);
+  height: calc(var(--u) * 27);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(var(--u) * 2);
+  text-align: center;
+  font-size: calc(var(--u) * 2.3);
+}
+.evenings div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.evenings b {
+  font-size: calc(var(--u) * 3.4);
+  font-weight: 900;
+}
+.evenings i {
+  height: calc(var(--u) * 19 * var(--n));
+  background: #3a52ee;
+  transform-origin: 50% 100%;
+}
+
+.pg-triangle h2 {
+  max-width: none;
+}
+.pg-triangle .sub {
+  max-width: none;
+}
+.pg-roster .now {
+  max-width: calc(var(--u) * 52);
+  font-size: calc(var(--u) * 8);
+  min-height: 2em;
+}
+.pg-roster .prop {
+  top: 58%;
+  width: calc(var(--u) * 30);
+}
+
 /* movies */
 .light {
   position: absolute;
@@ -440,7 +509,7 @@
 }
 .pg-genre .sub,
 .pg-repeat .sub,
-.pg-skips .sub,
+.pg-roster .sub,
 .pg-triangle .sub {
   font-size: calc(var(--u) * 2.9);
 }
@@ -611,7 +680,7 @@
     width: calc(var(--u) * 34);
   }
   .prop,
-  .pg-twoam .prop,
+  .pg-heartbreak .prop,
   .pg-binge .prop {
     top: auto;
     bottom: calc(var(--u) * 8);
@@ -620,7 +689,7 @@
     translate: 0;
   }
   .huge,
-  .pg-clingy .huge {
+  .pg-player .huge {
     font-size: calc(var(--u) * 7.4);
   }
   .plays {
@@ -628,14 +697,15 @@
   }
   .pg-situation .back {
     position: static;
+    width: auto;
     margin-top: calc(var(--u) * 2);
     font-size: calc(var(--u) * 2.9);
   }
-  :is(.pg-toxic, .pg-twoam, .pg-genre, .pg-soft, .pg-repeat, .pg-breakup) .side {
+  :is(.pg-toxic, .pg-heartbreak, .pg-genre, .pg-soft, .pg-repeat, .pg-breakup) .side {
     max-width: none;
     padding-top: 0;
   }
-  :is(.pg-toxic, .pg-twoam, .pg-genre, .pg-soft, .pg-repeat, .pg-breakup) h2 {
+  :is(.pg-toxic, .pg-heartbreak, .pg-genre, .pg-soft, .pg-repeat, .pg-breakup) h2 {
     font-size: calc(var(--u) * 5.4);
   }
   .stack div {
@@ -771,5 +841,35 @@
   }
   #nav button {
     min-width: 44px;
+  }
+  .pg-rebound .prop {
+    top: auto;
+    width: calc(var(--u) * 23);
+  }
+  .pg-rebound .old {
+    bottom: calc(var(--u) * 16);
+    right: calc(var(--u) * 12);
+    transform: translate(-8%, 20%) rotate(-24deg);
+  }
+  .pg-rebound .new {
+    bottom: calc(var(--u) * 20);
+  }
+  .pg-rebound .side {
+    max-width: none;
+  }
+  .evenings {
+    inset: auto calc(var(--u) * 2.4) calc(var(--u) * 8);
+    font-size: calc(var(--u) * 1.7);
+    gap: calc(var(--u) * 1.2);
+  }
+  .evenings b {
+    font-size: calc(var(--u) * 2.6);
+  }
+  .pg-roster .prop {
+    top: auto;
+    width: calc(var(--u) * 24);
+  }
+  .pg-roster .now {
+    font-size: calc(var(--u) * 6);
   }
 }

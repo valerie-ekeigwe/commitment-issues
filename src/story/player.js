@@ -7,6 +7,7 @@ import { closeDetail } from './project.js';
 import { makePages } from './pages/index.js';
 
 let pages = [];
+let make = makePages;
 let at = 0;
 let moving = false;
 let queued = 0;
@@ -69,8 +70,9 @@ async function step(by) {
   }
 }
 
-export function startStory() {
-  pages = makePages();
+export function startStory(pagesFrom = makePages) {
+  make = pagesFrom;
+  pages = make();
   jump(0);
 }
 
@@ -106,7 +108,7 @@ export function wirePlayer() {
     resizing = setTimeout(() => {
       if (wasTall === isTall() || $('#issue').hidden) return;
       wasTall = isTall();
-      pages = makePages();
+      pages = make();
       jump(at, true);
     }, 150);
   });

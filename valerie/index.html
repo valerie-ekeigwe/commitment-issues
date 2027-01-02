@@ -6,17 +6,29 @@
     <title>Valerie is seeing someone</title>
     <meta
       name="description"
-      content="My 2026, told to a therapist who is a rubber duck and an engineer. He read my commits first."
+      content="My 2026, told to a therapist who's an engineer. He read my commits first."
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:wght@400..800&family=Martian+Mono:wght@400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,600..900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/valerie/style.css" />
+    <link rel="stylesheet" href="/styles/base.css" />
+    <link rel="stylesheet" href="/styles/story.css" />
+    <link rel="stylesheet" href="/styles/dating.css" />
+    <link rel="stylesheet" href="/styles/session.css" />
   </head>
   <body>
-    <div id="room"></div>
-    <main id="paper"><p id="loading">He's reading my commits.</p></main>
+    <main>
+      <section class="v" id="issue">
+        <div id="bars"></div>
+        <div id="pages"></div>
+        <div id="nav">
+          <button type="button" id="back">Back</button><button type="button" id="mute">Sound on</button
+          ><button type="button" id="next">Next</button>
+        </div>
+        <div id="detail" hidden></div>
+      </section>
+    </main>
     <script type="module" src="/valerie/main.js"></script>
   </body>
 </html>

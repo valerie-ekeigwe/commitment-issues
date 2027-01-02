@@ -457,6 +457,20 @@ const INTO = {
   crowd: 'iris',
   flings: 'blinds',
   parents: 'door',
+  // my session
+  people: 'strips',
+  hour: 'door',
+  quiet: 'blink',
+  jobs: 'blinds',
+  exes: 'drag',
+  four: 'strips',
+  look: 'blink',
+  more: 'blinds',
+  love: 'heart',
+  zero: 'iris',
+  verdict: 'shut',
+  vote: 'drag',
+  next: 'door',
 };
 
 export const between = (from, to) => AFTER[`${from}>${to}`] || INTO[to] || 'iris';

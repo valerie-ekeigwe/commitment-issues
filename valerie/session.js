@@ -13,16 +13,17 @@ import { style } from '../src/story/pages/style.js';
 import { type } from '../src/story/pages/type.js';
 import { byName, daysBetween, metTogether, minutesBetween } from './git.js';
 import { JOBS, OPEN } from './things.js';
+import { again, cabinet, sorry } from './cabinet.js';
+import { pull, stretch } from './changes.js';
+import { movies } from './movies.js';
+import { music } from './music.js';
+import { credits, rewind } from './work.js';
+import { reply, talk, therapist } from './props.js';
 import { votePage } from './vote.js';
 
 const DARK = '#14100F';
 const CREAM = '#FFE9E2';
 const COLORS = ['#F4502F', '#3A52EE', '#12946B', '#7A3FC4', '#650D28', '#B95712'];
-
-// same coat. he put his glasses on and brought a notepad
-const GLASSES = `<g fill="none" stroke="#F4502F" stroke-width="10" stroke-linecap="round"><circle cx="162" cy="292" r="36"/><circle cx="228" cy="292" r="36"/><path d="M126 288 L108 278 M264 288 L282 278"/></g>`;
-const NOTES = `<g stroke="${DARK}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-5 195 510)"><path d="M118 426 H272 V612 H118 Z" fill="#FFC24A"/><path d="M132 446 H258 V598 H132 Z" fill="${CREAM}"/><path d="M168 412 H222 V444 H168 Z" fill="#FF9DBB"/><path d="M150 480 H238 M150 508 H238 M150 536 H206" fill="none"/><path d="M104 528 C92 536 94 562 112 566 L140 560 C150 552 146 532 134 528 Z M286 528 C298 536 296 562 278 566 L250 560 C240 552 244 532 256 528 Z" fill="#FFB8CC"/></g>`;
-const therapist = `<svg data-fit aria-hidden="true"><g>${ART.front}${GLASSES}${NOTES}</g></svg>`;
 
 // three wires and it was basically finished
 const BREADBOARD = `
@@ -35,15 +36,6 @@ const BREADBOARD = `
     <path d="M156 190 C156 220 192 204 192 234" fill="none" stroke="#12946B" stroke-width="8"/>
     <g transform="translate(20 0)">${OBJS.buddy}</g>
   </g></svg>`;
-
-const reply = (text) => `<div class="reply"><p>Valerie</p><q>${text}</q></div>`;
-// he asks, she takes a second, then he says something back
-const talk = (el) => {
-  const answer = $('.reply', el);
-  const back = $('.back', el);
-  if (answer) animate(answer, slideIn(-60, 0), 360, 'ease-out', 1000);
-  if (back) animate(back, [{ opacity: 0 }, { opacity: 1 }], 260, 'ease-out', answer ? 2500 : 1100);
-};
 
 const START = Date.parse('2026-05-01');
 const LENGTH = Date.parse('2027-01-03') - START;
@@ -131,7 +123,7 @@ export function session(commits, year, tall) {
     html: `
       <h2><em>${days} days.</em> What happened?</h2>
       ${reply('I just never made any commits or pushed to git.')}
-      <p class="sub back">Yes, I got that part.</p>
+      <p class="sub back">Yes, I got that part. So who were you with?</p>
       <div class="void" aria-hidden="true">${times(days, () => '<i></i>')}</div>`,
     enter(el) {
       talk(el);
@@ -146,10 +138,11 @@ export function session(commits, year, tall) {
   };
   const jobs = {
     key: 'jobs',
+    via: { rewind: stretch },
     bg: CREAM,
     ink: DARK,
     html: `
-      <h2>So I looked you up on LinkedIn.</h2>
+      <h2>You had jobs?</h2>
       <ul class="jobs">${JOBS.map(job).join('')}</ul>
       <p class="ends"><span>${gone.date}</span><span>${back.date}</span></p>
       <p class="sub back">Three jobs and a club. You could have texted GitHub.</p>`,
@@ -358,31 +351,40 @@ export function session(commits, year, tall) {
     enter: talk,
   };
 
+  const inside = (drawer, pages) => pages.map((page) => ({ ...page, drawer }));
   return [
-    cover,
-    calendar(year, tall),
-    age(year),
-    type(year),
-    everyone,
-    hour,
-    wearing(ick(year)),
-    ex(year),
-    gap(year, tall),
-    quiet,
-    jobs,
-    exes,
-    christmas,
-    look,
-    more,
-    love,
-    zero,
-    reveal(year),
-    wearing(style(year)),
-    each,
-    avoidant,
-    verdict,
-    votePage(),
-    keep,
-    next,
+    ...inside('start', [cover, cabinet]),
+    ...inside('github', [
+      { ...calendar(year, tall), via: { any: pull } },
+      age(year),
+      type(year),
+      everyone,
+      hour,
+      wearing(ick(year)),
+      ex(year),
+      exes,
+      christmas,
+      look,
+      more,
+      love,
+      zero,
+      gap(year, tall),
+      quiet,
+    ]),
+    ...inside('music', music()),
+    ...inside('movies', movies()),
+    ...inside('linkedin', [credits, rewind, jobs]),
+    ...inside('end', [
+      sorry,
+      reveal(year),
+      wearing(style(year)),
+      each,
+      avoidant,
+      verdict,
+      votePage(),
+      keep,
+      next,
+      again,
+    ]),
   ];
 }

@@ -11,6 +11,7 @@ let make = makePages;
 let at = 0;
 let moving = false;
 let queued = 0;
+let heard = () => {};
 
 function draw(i) {
   const page = pages[i];
@@ -26,7 +27,12 @@ function draw(i) {
   story.style.background = page.bg;
   story.style.color = page.ink;
   story.dataset.page = page.key;
-  $('#bars').innerHTML = pages.map((_, j) => `<i class="${j <= i ? 'd' : ''}"></i>`).join('');
+  // my session has a set of bars for each drawer
+  $('#bars').innerHTML = pages
+    .map((p, j) => (p.drawer === page.drawer ? `<i class="${j <= i ? 'd' : ''}"></i>` : ''))
+    .join('');
+  story.dataset.drawer = page.drawer || '';
+  heard(page);
   $('#back').style.visibility = i ? '' : 'hidden';
   $('#next').style.visibility = i < pages.length - 1 ? '' : 'hidden';
   fit(el);
@@ -46,27 +52,38 @@ async function step(by) {
     hurry();
     return;
   }
-  const to = at + by;
-  if (!pages[to]) return;
+  if (!pages[at + by]) return;
   if (by > 0 && pages[at].hold?.($('#pages').lastElementChild)) return;
+  await travel(at + by, by < 0);
+  if (queued) {
+    const again = queued;
+    queued = 0;
+    step(again);
+  }
+}
+
+export function goTo(key) {
+  const to = pages.findIndex((p) => p.key === key);
+  if (!moving && to >= 0 && to !== at) travel(to);
+}
+
+export const onPage = (run) => (heard = run);
+
+async function travel(to, back) {
   moving = true;
   turnPage();
   const from = pages[at].key;
   const old = $('#pages').lastElementChild;
   old.style.zIndex = 4;
   const now = draw(to);
-  const flow = by < 0 ? 'back' : between(from, pages[to].key);
+  const { via, drawer, name } = pages[to];
+  const flow = back ? flows.back : via?.[from] || via?.any || flows[between(from, pages[to].key)];
   try {
-    await flows[flow]({ old, ...now, glove: ART.glove, name: pages[to].name });
+    await flow({ old, ...now, glove: ART.glove, name, drawer });
   } finally {
     for (const el of [...$('#pages').children]) if (el !== now.next) el.remove();
     now.next.style.zIndex = '';
     moving = false;
-  }
-  if (queued) {
-    const again = queued;
-    queued = 0;
-    step(again);
   }
 }
 

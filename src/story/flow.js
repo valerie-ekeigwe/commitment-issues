@@ -6,7 +6,7 @@ import { coatHtml } from '../art/coat.js';
 const SOFT = 'cubic-bezier(.65,0,.2,1)';
 const SPRING = 'cubic-bezier(.3,1.35,.5,1)';
 
-const move = (el, frames, ms, easing = SOFT, delay = 0) =>
+export const move = (el, frames, ms, easing = SOFT, delay = 0) =>
   el
     .animate(frames, { duration: calm ? 1 : ms, easing, delay: calm ? 0 : delay, fill: 'both' })
     .finished.catch(() => {});
@@ -30,7 +30,7 @@ function box(el, line) {
 const onScreen = (b) => b.y > -b.h && b.y < innerHeight && b.x < innerWidth;
 
 // solid pieces that leave one set of places and land on another
-async function fly(from, to, { ms = 560, gap = 16 } = {}) {
+export async function fly(from, to, { ms = 560, gap = 16 } = {}) {
   if (!from.length || !to.length) return;
   const layer = document.createElement('div');
   layer.style.cssText = 'position:fixed;inset:0;z-index:6;pointer-events:none';
@@ -66,7 +66,7 @@ const hide = (els) => {
   return () => els.forEach((e) => (e.style.opacity = ''));
 };
 
-async function morph({ old, next, enter }, from, targets, line, thin) {
+export async function morph({ old, next, enter }, from, targets, line, thin) {
   const a = from
     .map((e) => box(e))
     .filter(onScreen)
@@ -471,6 +471,22 @@ const INTO = {
   each: 'strips',
   avoidant: 'drag',
   verdict: 'heart',
+  longest: 'strips',
+  situation: 'blinds',
+  toxic: 'door',
+  twoam: 'blink',
+  genre: 'drag',
+  skips: 'strips',
+  triangle: 'iris',
+  soft: 'blinds',
+  repeat: 'iris',
+  breakup: 'heart',
+  clingy: 'door',
+  mixtape: 'drag',
+  films: 'strips',
+  binge: 'blinds',
+  shows: 'iris',
+  again: 'door',
   vote: 'blinds',
   next: 'door',
 };

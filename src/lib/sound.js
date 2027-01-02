@@ -24,6 +24,8 @@ async function wake() {
   ).catch(() => {});
 }
 
+export const speaker = () => (on && ctx ? ctx : null);
+
 export function play(name, volume = 0.5) {
   if (!on || !clips[name]) return;
   const source = ctx.createBufferSource();

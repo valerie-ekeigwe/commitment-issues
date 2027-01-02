@@ -7,7 +7,6 @@ const ROOMS = {
   start: [500, 0.18],
   github: [420, 0.32],
   music: [19000, 0.5],
-  movies: [2400, 0.34],
   linkedin: [1300, 0.22],
   end: [19000, 0.42],
 };

@@ -15,8 +15,8 @@ import { byName, daysBetween, metTogether, minutesBetween } from './git.js';
 import { JOBS, OPEN } from './things.js';
 import { again, cabinet, sorry } from './cabinet.js';
 import { pull, stretch } from './changes.js';
-import { movies } from './movies.js';
 import { music } from './music.js';
+import { notes } from './notes.js';
 import { credits, rewind } from './work.js';
 import { reply, talk, therapist } from './props.js';
 import { votePage } from './vote.js';
@@ -123,7 +123,7 @@ export function session(commits, year, tall) {
     html: `
       <h2><em>${days} days.</em> What happened?</h2>
       ${reply('I just never made any commits or pushed to git.')}
-      <p class="sub back">Yes, I got that part. So who were you with?</p>
+      <p class="sub back">That's called avoiding. So who were you with?</p>
       <div class="void" aria-hidden="true">${times(days, () => '<i></i>')}</div>`,
     enter(el) {
       talk(el);
@@ -145,7 +145,7 @@ export function session(commits, year, tall) {
       <h2>You had jobs?</h2>
       <ul class="jobs">${JOBS.map(job).join('')}</ul>
       <p class="ends"><span>${gone.date}</span><span>${back.date}</span></p>
-      <p class="sub back">Three jobs and a club. You could have texted GitHub.</p>`,
+      <p class="sub back">Three jobs and a club. You only commit when there's a deadline.</p>`,
     enter(el) {
       const wipe = [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }];
       $$('.jobs li', el).forEach((li, i) =>
@@ -162,7 +162,7 @@ export function session(commits, year, tall) {
     html: `
       <h2>You dumped three people in November.</h2>
       <ul class="over">${['an airport', 'a rocket', 'three old TVs'].map((who) => `<li><span>${who}</span></li>`).join('')}</ul>
-      <p class="sub back">They were all your portfolio.</p>`,
+      <p class="sub back">They were all your portfolio. You never told any of them why.</p>`,
     enter(el) {
       const cut = [{ transform: 'scaleX(0)' }, { transform: 'none' }];
       $$('.over li', el).forEach((li, i) => {
@@ -369,16 +369,17 @@ export function session(commits, year, tall) {
       love,
       zero,
       gap(year, tall),
+      notes(0, 3, "Three signs you're an avoidant.", 'And that was one drawer.'),
       quiet,
     ]),
     ...inside('music', music()),
-    ...inside('movies', movies()),
     ...inside('linkedin', [credits, rewind, jobs]),
     ...inside('end', [
       sorry,
       reveal(year),
       wearing(style(year)),
       each,
+      notes(5, 6, "That's all six signs.", 'I only needed four.'),
       avoidant,
       verdict,
       votePage(),

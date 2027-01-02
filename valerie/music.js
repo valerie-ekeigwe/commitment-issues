@@ -2,6 +2,7 @@ import { $, $$, SPRING, animate, slideIn } from '../src/lib/dom.js';
 import { play } from '../src/lib/sound.js';
 import { pull, squash } from './changes.js';
 import { cassette, therapist } from './props.js';
+import { notes } from './notes.js';
 import { MUSIC } from './taste.js';
 
 const DARK = '#14100F';
@@ -41,7 +42,7 @@ export function music() {
       <div class="side">
         <h2>Your longest relationship was with</h2>
         <p class="huge">${m.artist.name}</p>
-        <p class="sub back">${m.artist.minutes} minutes. That's under six hours, in a whole year.</p>
+        <p class="sub back">${m.artist.minutes} minutes. That's under six hours, in a whole year. Nobody got closer than that.</p>
       </div>
       <div class="prop">${cassette()}</div>`,
     enter(el) {
@@ -58,7 +59,7 @@ export function music() {
     html: `
       <div class="side">
         <h2>Last year it was ${m.ex.name}.</h2>
-        <p class="sub back">${m.ex.minutes} minutes. This year he isn't even in your top four. He had to find out from Replay.</p>
+        <p class="sub back">${m.ex.minutes} minutes. This year he isn't even in your top four. You didn't say anything. He had to find out from Replay.</p>
       </div>
       <div class="prop old">${cassette('#8F87A8', m.ex.name)}</div>
       <div class="prop new">${cassette('#F4502F', m.artist.name)}</div>`,
@@ -75,7 +76,7 @@ export function music() {
     ink: DARK,
     html: `
       <h2>You played ${m.fling.song} ${m.fling.plays} times in August.</h2>
-      <p class="sub back">In September it didn't even make your list.</p>
+      <p class="sub back">In September you ghosted it.</p>
       <div class="plays" aria-hidden="true">${Array.from({ length: 24 }, (_, i) => `<i class="${i < m.fling.plays ? 'hot' : ''}"></i>`).join('')}</div>`,
     enter(el) {
       const grow = [{ transform: 'scaleY(0)' }, { transform: 'none' }];
@@ -91,7 +92,7 @@ export function music() {
     html: `
       <div class="side">
         <h2>You always go back to ${m.toxic}.</h2>
-        <p class="sub back">Nine plays in July, six in August. In September you were over it. In October you went back. The title was a warning.</p>
+        <p class="sub back">Nine plays in July, six in August. Then it got to be, well, too much. You left in September and came back in October.</p>
       </div>
       <div class="stack">${COLORS.map((c, i) => `<div style="--i:${i}">${cassette(c)}</div>`).join('')}</div>`,
     enter(el) {
@@ -124,7 +125,7 @@ export function music() {
     html: `
       <div class="side">
         <h2>You told me you have a type.</h2>
-        <p class="sub">${m.genres.join(', ')} and Alternative. That isn't a type. That's everybody.</p>
+        <p class="sub">${m.genres.join(', ')} and Alternative. That isn't a type. That's keeping your options open.</p>
       </div>
       <div class="profile">
         <div>${cassette('#F4502F')}</div>
@@ -200,7 +201,7 @@ export function music() {
     html: `
       <div class="side">
         <h2>You soft launched ${m.launch.artist} in June.</h2>
-        <p class="sub back">One song, four plays, told nobody. By November, number one.</p>
+        <p class="sub back">One song, four plays, told nobody. It took you until November to make it official.</p>
       </div>
       <div class="handset"><div>${cassette('#7A3FC4')}</div><p>now playing</p><b>${m.launch.song}</b></div>`,
     enter(el) {
@@ -222,7 +223,7 @@ export function music() {
     html: `
       <div class="side">
         <h2><span class="count">${m.repeat.plays}</span> plays in one month.</h2>
-        <p class="sub" aria-live="polite">${m.repeat.song}, by Season 25. You'd only just met in November.</p>
+        <p class="sub" aria-live="polite">${m.repeat.song}, by Season 25. You'd only just met. You're always so good at the beginning.</p>
         <button type="button" class="act">Play it again</button>
       </div>
       <div class="rings" aria-hidden="true">${[0, 1, 2, 3, 4].map((i) => `<i style="--i:${i};color:${COLORS[[0, 2, 1, 5, 3][i]]}"></i>`).join('')}</div>`,
@@ -288,7 +289,7 @@ export function music() {
     ink: DARK,
     html: `
       <h2>July to October. GitHub got 0 commits.</h2>
-      <p class="sub back">Music got ${total} minutes. So you were up. You just weren't home.</p>
+      <p class="sub back">Music got ${total} minutes. So you had the time. You just didn't want to talk about it.</p>
       <div class="evenings">${m.months.map(([name, n]) => `<div><b>${n.toLocaleString('en')}</b><i style="--n:${n / most}"></i><span>${name}</span></div>`).join('')}</div>`,
     enter(el) {
       const grow = [{ transform: 'scaleY(0)' }, { transform: 'none' }];
@@ -306,7 +307,7 @@ export function music() {
         <div>
           <p class="label">With music, you are a</p>
           <p class="huge">PLAYER</p>
-          <p class="sub back">Over 10,000 minutes, and nobody got more than ${m.artist.minutes} of them.</p>
+          <p class="sub back">Over 10,000 minutes, and nobody got more than ${m.artist.minutes} of them. You do this with everyone.</p>
         </div>
         <div class="fig">${therapist}</div>
       </div>`,
@@ -332,8 +333,8 @@ export function music() {
     html: `
       <div class="prop">${cassette('#F4502F', 'for GitHub')}</div>
       <div class="tracks">
-        <h2>The mixtape you owe GitHub</h2>
-        <ol>${[...m.mixtape, "Sorry I've Been Busy (159 Day Version)"].map((t) => `<li>${t}</li>`).join('')}</ol>
+        <h2>The mixtape you never sent</h2>
+        <ol>${[...m.mixtape, 'Sorry (159 Day Version)'].map((t) => `<li>${t}</li>`).join('')}</ol>
       </div>`,
     enter: (el) =>
       $$('.tracks li', el).forEach((li, i) => animate(li, slideIn(40, 0), 260, 'ease-out', 250 + i * 160)),
@@ -354,6 +355,7 @@ export function music() {
     breakup,
     cheating,
     player,
+    notes(3, 5, "Now it's five.", "It isn't just GitHub."),
     mixtape,
   ];
 }

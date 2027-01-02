@@ -1,5 +1,5 @@
 import { $, animate, popUp } from '../src/lib/dom.js';
-import { cut, pull } from './changes.js';
+import { cut, pull, reel } from './changes.js';
 import { therapist } from './props.js';
 
 const ROLES = [
@@ -14,7 +14,7 @@ export const credits = {
   key: 'credits',
   bg: '#0D0A0C',
   ink: '#FFE9E2',
-  via: { again: pull, cabinet: pull, sorry: pull },
+  via: { mixtape: reel, again: pull, cabinet: pull, sorry: pull },
   html: `<div class="reel"><p>Starring</p><h2>Valerie as</h2>${roll}</div>`,
   enter: (el) =>
     animate($('.reel', el), [{ transform: 'translateY(90vh)' }, { transform: 'none' }], 3200, 'linear'),

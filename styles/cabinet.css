@@ -1,4 +1,4 @@
-/* the filing cabinet and what's in the music, movie and linkedin drawers */
+/* the filing cabinet and what's in the music and linkedin drawers */
 .stage {
   position: fixed;
   inset: 0;
@@ -144,9 +144,7 @@
 }
 
 /* music */
-.cassette,
-.telly,
-.projector {
+.cassette {
   display: block;
   width: 100%;
   overflow: visible;
@@ -232,9 +230,7 @@
   font-size: calc(var(--u) * 3.6);
 }
 .pg-situation h2,
-.pg-roster h2,
-.pg-films h2,
-.pg-shows h2 {
+.pg-roster h2 {
   max-width: none;
 }
 :is(.pg-toxic, .pg-heartbreak, .pg-genre, .pg-soft, .pg-repeat, .pg-breakup) .side {
@@ -491,112 +487,57 @@
   width: calc(var(--u) * 30);
 }
 
-/* movies */
-.light {
-  position: absolute;
-  left: calc(var(--u) * 24);
-  right: 0;
-  top: 0;
-  bottom: 0;
-  background: #ffe9b8;
-  clip-path: polygon(0 55%, 100% 4%, 100% 100%, 0 66%);
+:is(.pg-exes, .pg-jobs, .pg-notes) .back {
+  max-width: none;
 }
-.projector {
-  position: absolute;
-  left: calc(var(--u) * 4);
-  top: calc(55% - var(--u) * 16);
-  width: calc(var(--u) * 24);
+
+/* his list */
+.pg-notes h2 {
+  max-width: none;
 }
+.signs {
+  margin: calc(var(--u) * 2.4) 0 calc(var(--u) * 2);
+  background: var(--cr);
+  border: 5px solid var(--ink);
+  padding: 0 calc(var(--u) * 2.4);
+}
+.signs li {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 3.6) 1.5fr 1fr;
+  gap: calc(var(--u) * 2);
+  align-items: center;
+  min-height: calc(var(--u) * 5.2);
+  font-size: calc(var(--u) * 2.2);
+}
+.signs li + li {
+  border-top: 4px solid var(--ink);
+}
+.signs i {
+  height: calc(var(--u) * 3.2);
+  width: calc(var(--u) * 3.2);
+  border: 4px solid var(--ink);
+}
+.signs svg {
+  display: block;
+  width: 140%;
+  margin: -35% 0 0 -5%;
+  overflow: visible;
+}
+.signs b {
+  font-size: calc(var(--u) * 2.9);
+  font-weight: 900;
+  font-stretch: 84%;
+  line-height: 1;
+}
+.signs li:not(.got) b {
+  opacity: 0.45;
+}
+
 .pg-genre .sub,
 .pg-repeat .sub,
 .pg-roster .sub,
 .pg-triangle .sub {
   font-size: calc(var(--u) * 2.9);
-}
-.pg-night h2 {
-  color: var(--ink);
-  position: absolute;
-  right: calc(var(--u) * 4);
-  top: 42%;
-  width: calc(var(--u) * 36);
-  font-size: calc(var(--u) * 6.6);
-}
-.stubs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: calc(var(--u) * 2.6);
-  margin: calc(var(--u) * 4) 0;
-}
-.stubs li {
-  background: var(--cr);
-  border: 5px solid var(--ink);
-  padding: calc(var(--u) * 2) calc(var(--u) * 2.4);
-  rotate: -3deg;
-  line-height: 1.2;
-}
-.stubs li:nth-child(2) {
-  rotate: 2deg;
-  background: #ffc24a;
-}
-.stubs li:nth-child(3) {
-  rotate: -1deg;
-  background: #ff9dbb;
-}
-.stubs b {
-  display: block;
-  font-size: calc(var(--u) * 4);
-  font-weight: 900;
-  font-stretch: 78%;
-  line-height: 1;
-  min-height: 2em;
-}
-.stubs em {
-  display: block;
-  font-style: normal;
-  border-top: 4px dashed var(--ink);
-  margin-top: calc(var(--u) * 1.6);
-  padding-top: calc(var(--u) * 1);
-}
-.pg-films .back {
-  color: var(--ink);
-}
-.pg-binge .side {
-  max-width: calc(var(--u) * 52);
-}
-.pg-binge .num {
-  font-size: calc(var(--u) * 15);
-  color: #ffc24a;
-  margin: calc(var(--u) * 2.4) 0 calc(var(--u) * 1);
-}
-.pg-binge .prop {
-  width: calc(var(--u) * 30);
-  rotate: 4deg;
-}
-.tellies {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: calc(var(--u) * 2.6);
-  margin-top: calc(var(--u) * 2.4);
-  text-align: center;
-  line-height: 1.2;
-}
-.tellies b {
-  display: block;
-  font-size: calc(var(--u) * 2.5);
-  font-weight: 900;
-}
-.score {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 calc(var(--u) * 5);
-  margin-top: calc(var(--u) * 2.4);
-  font-size: calc(var(--u) * 3.6);
-  font-weight: 900;
-  font-stretch: 80%;
-}
-.score b {
-  color: #d9341a;
-  font-weight: 900;
 }
 
 /* linkedin */
@@ -649,9 +590,6 @@
   height: calc(var(--u) * 58);
   rotate: -6deg;
 }
-.pg-binge .back {
-  color: var(--pk);
-}
 
 @media (max-aspect-ratio: 1/1) {
   .pg .words {
@@ -680,8 +618,7 @@
     width: calc(var(--u) * 34);
   }
   .prop,
-  .pg-heartbreak .prop,
-  .pg-binge .prop {
+  .pg-heartbreak .prop {
     top: auto;
     bottom: calc(var(--u) * 8);
     right: calc(var(--u) * 3);
@@ -769,53 +706,6 @@
     right: calc(var(--u) * 2.4);
     width: auto;
   }
-  .light {
-    left: 0;
-    bottom: calc(var(--u) * 24);
-    clip-path: polygon(0 0, 100% 0, 60% 100%, 48% 100%);
-  }
-  .projector {
-    left: calc(var(--u) * 7);
-    top: auto;
-    bottom: calc(var(--u) * 5);
-    width: calc(var(--u) * 20);
-  }
-  .pg-night h2 {
-    left: calc(var(--u) * 6);
-    right: auto;
-    top: calc(var(--u) * 6);
-    width: calc(var(--u) * 28);
-    font-size: calc(var(--u) * 5.4);
-  }
-  .stubs {
-    grid-template-columns: 1fr;
-    gap: calc(var(--u) * 1.6);
-    margin: calc(var(--u) * 2.6) 0;
-  }
-  .stubs li {
-    padding: calc(var(--u) * 1.2) calc(var(--u) * 2);
-  }
-  .stubs b {
-    font-size: calc(var(--u) * 3);
-    min-height: 0;
-  }
-  .stubs em {
-    margin-top: calc(var(--u) * 0.8);
-    padding-top: calc(var(--u) * 0.5);
-  }
-  .pg-binge .num {
-    font-size: calc(var(--u) * 11);
-  }
-  .pg-binge .prop {
-    width: calc(var(--u) * 17);
-  }
-  .tellies {
-    grid-template-columns: 1fr 1fr;
-    padding: 0 calc(var(--u) * 3);
-  }
-  .score {
-    font-size: calc(var(--u) * 2.7);
-  }
   .roll li {
     grid-template-columns: 1fr;
     gap: 2px;
@@ -871,5 +761,20 @@
   }
   .pg-roster .now {
     font-size: calc(var(--u) * 6);
+  }
+  .signs {
+    padding: 0 calc(var(--u) * 1.6);
+  }
+  .signs li {
+    grid-template-columns: calc(var(--u) * 3.2) 1fr;
+    gap: 2px calc(var(--u) * 1.6);
+    padding: calc(var(--u) * 1) 0;
+    font-size: calc(var(--u) * 1.8);
+  }
+  .signs i {
+    grid-row: span 2;
+  }
+  .signs b {
+    font-size: calc(var(--u) * 2.3);
   }
 }

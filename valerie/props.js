@@ -38,22 +38,3 @@ export const cassette = (color = '#FFC24A', label = '') =>
     <g class="ey">${sleepy(133, 126, 28)}${sleepy(257, 126, 28)}</g>`,
     'cassette',
   );
-
-export const telly = (color) =>
-  drawn(
-    '0 0 200 200',
-    `<path d="M78 48 L50 8 M122 48 L150 8"/><path d="M52 172 L40 194 M148 172 L160 194"/>
-    <rect x="8" y="48" width="184" height="126" rx="16" fill="${color}"/><rect x="24" y="62" width="152" height="98" rx="10" fill="${CREAM}"/>
-    <g class="ey">${sleepy(80, 108, 17)}${sleepy(122, 108, 17)}</g>`,
-    'telly',
-  );
-
-export const projector = drawn(
-  '0 0 250 330',
-  `<path d="M74 190 L44 326 M168 190 L198 326" stroke="#8F87A8" stroke-width="12"/>
-  <circle cx="74" cy="60" r="54" fill="#7A3FC4"/><circle cx="74" cy="60" r="18" fill="${CREAM}"/>
-  <circle cx="180" cy="48" r="42" fill="#7A3FC4"/><circle cx="180" cy="48" r="15" fill="${CREAM}"/>
-  <rect x="24" y="104" width="172" height="130" rx="14" fill="#F4502F"/><rect x="194" y="142" width="36" height="58" rx="4" fill="${CREAM}"/>
-  <g class="ey">${sleepy(84, 164, 19)}${sleepy(130, 164, 19)}</g>`,
-  'projector',
-);

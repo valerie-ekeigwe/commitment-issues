@@ -6,7 +6,6 @@ import { therapist } from './props.js';
 const DRAWERS = [
   ['github', 'GitHub', '#12946B', '#FFE9E2', 'calendar'],
   ['music', 'Music', '#F4502F', '#14100F', 'tape'],
-  ['movies', 'Movies', '#7A3FC4', '#FFE9E2', 'night'],
   ['linkedin', 'LinkedIn', '#3A52EE', '#FFE9E2', 'credits'],
 ];
 
@@ -26,7 +25,9 @@ export const cabinet = {
   key: 'cabinet',
   bg: '#FF9DBB',
   ink: '#14100F',
-  html: room(`<h2>I kept a file on you.</h2><p class="sub">Four, actually. Open the top one.</p>`),
+  html: room(
+    `<h2>I kept a file on you.</h2><p class="sub">Three, actually. They all say the same thing.</p>`,
+  ),
   enter(el) {
     wire(el);
     animate($('.cabinet', el), slideIn(0, 300), 420);
@@ -49,7 +50,7 @@ export const sorry = {
   ink: '#14100F',
   via: { jobs: file },
   html: room(
-    `<h2>Okay. I owe you an apology.</h2><p class="sub back">You were busy. It doesn't get you out of this.</p>`,
+    `<h2>Okay. You were busy.</h2><p class="sub back">An avoidant is always busy. Come here, I need to show you something.</p>`,
   ),
   enter(el) {
     wire(el);

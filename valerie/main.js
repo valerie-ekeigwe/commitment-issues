@@ -6,6 +6,6 @@ import { session } from './session.js';
 
 wirePlayer();
 wireSound($('#mute'));
-const commits = await clone();
+const { commits, year } = await clone();
 await document.fonts.ready;
-startStory(() => session(commits));
+startStory((tall) => session(commits, year, tall));

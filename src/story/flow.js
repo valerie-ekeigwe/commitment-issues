@@ -468,8 +468,10 @@ const INTO = {
   more: 'blinds',
   love: 'heart',
   zero: 'iris',
-  verdict: 'shut',
-  vote: 'drag',
+  each: 'strips',
+  avoidant: 'drag',
+  verdict: 'heart',
+  vote: 'blinds',
   next: 'door',
 };
 

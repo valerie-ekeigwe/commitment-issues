@@ -72,7 +72,7 @@ async function step(by) {
 
 export function startStory(pagesFrom = makePages) {
   make = pagesFrom;
-  pages = make();
+  pages = make(isTall());
   jump(0);
 }
 
@@ -108,7 +108,7 @@ export function wirePlayer() {
     resizing = setTimeout(() => {
       if (wasTall === isTall() || $('#issue').hidden) return;
       wasTall = isTall();
-      pages = make();
+      pages = make(isTall());
       jump(at, true);
     }, 150);
   });

@@ -10,6 +10,8 @@
 
 I started a lot of things in 2026 and finished almost none of them, so I went to therapy about it. My therapist is the spy from Commitment Issues. He's an engineer, so he reads my git log and asks about my dating life. He brings up the 67 minutes between my last commit to one project and my first commit to the next, the 159 days I pushed nothing, and the four projects I put on GitHub at 1:38 AM on Christmas.
 
+Then I undo the buttons on his coat and he tells me I'm anxious avoidant, except it depends which project I'm with.
+
 The times and counts come from my real commits in `demo/valerie.json`. The answers are mine.
 
 Then there's **Commitment Issues**, which does it for your GitHub. Type your username and it turns your commits into a story you tap through. You find out your attachment style, your GitHub's age and which project still misses you, then you get your open issues for 2027. Things you built that never made it to GitHub can go in too.

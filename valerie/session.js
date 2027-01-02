@@ -1,7 +1,16 @@
 import { $, $$, SPRING, animate, countUp, slideIn, wait } from '../src/lib/dom.js';
 import { scatter, times } from '../src/lib/words.js';
-import { ART } from '../src/art/characters.js';
+import { ART, OBJS } from '../src/art/characters.js';
 import { figure, fit, thing } from '../src/art/draw.js';
+import { age } from '../src/story/pages/age.js';
+import { calendar } from '../src/story/pages/calendar.js';
+import { ex } from '../src/story/pages/ex.js';
+import { gap } from '../src/story/pages/gap.js';
+import { ick } from '../src/story/pages/ick.js';
+import { reveal } from '../src/story/pages/reveal.js';
+import { share } from '../src/story/pages/share.js';
+import { style } from '../src/story/pages/style.js';
+import { type } from '../src/story/pages/type.js';
 import { byName, daysBetween, metTogether, minutesBetween } from './git.js';
 import { JOBS, OPEN } from './things.js';
 import { votePage } from './vote.js';
@@ -15,6 +24,18 @@ const GLASSES = `<g fill="none" stroke="#F4502F" stroke-width="10" stroke-lineca
 const NOTES = `<g stroke="${DARK}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-5 195 510)"><path d="M118 426 H272 V612 H118 Z" fill="#FFC24A"/><path d="M132 446 H258 V598 H132 Z" fill="${CREAM}"/><path d="M168 412 H222 V444 H168 Z" fill="#FF9DBB"/><path d="M150 480 H238 M150 508 H238 M150 536 H206" fill="none"/><path d="M104 528 C92 536 94 562 112 566 L140 560 C150 552 146 532 134 528 Z M286 528 C298 536 296 562 278 566 L250 560 C240 552 244 532 256 528 Z" fill="#FFB8CC"/></g>`;
 const therapist = `<svg data-fit aria-hidden="true"><g>${ART.front}${GLASSES}${NOTES}</g></svg>`;
 
+// three wires and it was basically finished
+const BREADBOARD = `
+  <svg viewBox="0 0 240 300" aria-hidden="true"><g stroke="${DARK}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M10 214 H230 V292 H10 Z" fill="${CREAM}"/>
+    <path d="M26 234 H214 M26 272 H214" stroke-width="5" stroke-dasharray="1 13"/>
+    <path d="M26 253 H214" stroke="#F4502F" stroke-width="4"/>
+    <path d="M84 190 C84 220 50 204 50 234" fill="none" stroke="#F4502F" stroke-width="8"/>
+    <path d="M120 190 V234" fill="none" stroke="#3A52EE" stroke-width="8"/>
+    <path d="M156 190 C156 220 192 204 192 234" fill="none" stroke="#12946B" stroke-width="8"/>
+    <g transform="translate(20 0)">${OBJS.buddy}</g>
+  </g></svg>`;
+
 const reply = (text) => `<div class="reply"><p>Valerie</p><q>${text}</q></div>`;
 // he asks, she takes a second, then he says something back
 const talk = (el) => {
@@ -27,7 +48,10 @@ const talk = (el) => {
 const START = Date.parse('2026-05-01');
 const LENGTH = Date.parse('2027-01-03') - START;
 
-export function session(commits) {
+// screens from the app, with him in his glasses
+const wearing = (page) => ({ ...page, html: page.html.replace(figure('front'), therapist) });
+
+export function session(commits, year, tall) {
   const people = byName(commits);
   const blueprint = people.get('Blueprint');
   const asha = people.get('ASHA');
@@ -105,7 +129,7 @@ export function session(commits) {
     bg: '#16255E',
     ink: CREAM,
     html: `
-      <h2>Then you pushed nothing for <em>${days} days.</em> What happened?</h2>
+      <h2><em>${days} days.</em> What happened?</h2>
       ${reply('I just never made any commits or pushed to git.')}
       <p class="sub back">Yes, I got that part.</p>
       <div class="void" aria-hidden="true">${times(days, () => '<i></i>')}</div>`,
@@ -232,7 +256,7 @@ export function session(commits) {
     ink: DARK,
     html: `
       <h2>Which one do you love?</h2>
-      ${reply('My portfolio or the back of phone assistant thing.')}
+      ${reply('My portfolio or Phone buddy.')}
       <p class="sub back">That's two.</p>
       <div class="pair">${thing('print')}${thing('buddy')}</div>`,
     enter(el) {
@@ -243,31 +267,59 @@ export function session(commits) {
     },
   };
 
+  const LAND = [
+    { transform: 'scale(1.5)', opacity: 0 },
+    { transform: 'none', opacity: 1 },
+  ];
   const zero = {
     key: 'zero',
     bg: '#FFC24A',
     ink: DARK,
     html: `
       <div class="side">
-        <h2>I checked on the phone one. You've given it</h2>
+        <h2>You did the CAD for Phone buddy and wired it up. Then you gave it</h2>
         <p class="num">0</p>
         <p class="after">commits.</p>
-        <p class="sub back">It's still waiting for you to text first.</p>
+        <p class="sub back">It never left the breadboard.</p>
       </div>
-      <div class="solo">${thing('buddy')}</div>`,
+      <div class="solo">${BREADBOARD}</div>`,
     enter(el) {
-      animate(
-        $('.num', el),
-        [
-          { transform: 'scale(1.5)', opacity: 0 },
-          { transform: 'none', opacity: 1 },
-        ],
-        280,
-        'ease-in',
-        400,
-      );
+      animate($('.num', el), LAND, 280, 'ease-in', 400);
       talk(el);
     },
+  };
+
+  const satellite = people.get('Satellite Detector');
+  const returned = satellite.find((c) => c.day > satellite[0].day);
+  const withEach = [
+    ['Blueprint', 'Anxious', `${blueprint.length} commits in three weeks`],
+    ['ASHA', 'Avoidant', `Gone after ${daysBetween(met, gone)} days`],
+    ['Keepsake', 'Anxious', `"look again", ${looks.length} times`],
+    ['Satellite Detector', 'On and off', `Came back at ${returned.time} on Christmas`],
+    ['Phone buddy', 'Avoidant', 'Still on the breadboard'],
+  ];
+  const each = {
+    key: 'each',
+    bg: '#7A3FC4',
+    ink: CREAM,
+    html: `
+      <h2>It depends who you're with.</h2>
+      <ul class="each">${withEach.map(([who, how, why]) => `<li><span>${who}</span><b>${how}</b><span>${why}</span></li>`).join('')}</ul>`,
+    enter(el) {
+      $$('.each li', el).forEach((li, i) => animate(li, slideIn(0, 40), 300, 'ease-out', 200 + i * 220));
+    },
+  };
+
+  const avoidant = {
+    key: 'avoidant',
+    bg: '#A9D3FF',
+    ink: DARK,
+    html: `
+      <h2>You leave as soon as it gets serious.</h2>
+      ${reply("I just have so many ideas, I can't help it.")}
+      <p class="sub back">That's the second time you've told me about your ideas.</p>
+      <div class="fig">${therapist}</div>`,
+    enter: talk,
   };
 
   const verdict = {
@@ -275,20 +327,21 @@ export function session(commits) {
     bg: '#F4502F',
     ink: DARK,
     html: `
-      <div class="cov">
-        <div>
-          <p class="label">I don't say this to everyone. You have</p>
-          <p class="big">commitment<br>issues</p>
-          <ul class="flags">
-            <li><b>Red flag</b>Eight open, none finished</li>
-            <li><b>Green flag</b>Came back after ${days} days</li>
-          </ul>
-        </div>
-        <div class="fig">${therapist}</div>
-      </div>`,
+      <p class="label">I don't say this to everyone. You have</p>
+      <p class="big">commitment<br>issues</p>
+      <p class="sub back">Eight open, and none of them finished.</p>`,
     enter(el) {
-      animate($('.big', el), [{ transform: 'scale(1.2)' }, { transform: 'none' }], 260);
-      $$('.flags li', el).forEach((li, i) => animate(li, slideIn(0, 24), 300, 'ease-out', 300 + i * 160));
+      animate($('.big', el), LAND, 300, 'ease-in', 700);
+      animate($('.back', el), [{ opacity: 0 }, { opacity: 1 }], 260, 'ease-out', 1700);
+    },
+  };
+
+  const card = share(year);
+  const keep = {
+    ...card,
+    async enter(el) {
+      await card.enter(el);
+      $('.again', el).onclick = () => location.reload();
     },
   };
 
@@ -307,8 +360,14 @@ export function session(commits) {
 
   return [
     cover,
+    calendar(year, tall),
+    age(year),
+    type(year),
     everyone,
     hour,
+    wearing(ick(year)),
+    ex(year),
+    gap(year, tall),
     quiet,
     jobs,
     exes,
@@ -317,8 +376,13 @@ export function session(commits) {
     more,
     love,
     zero,
+    reveal(year),
+    wearing(style(year)),
+    each,
+    avoidant,
     verdict,
     votePage(),
+    keep,
     next,
   ];
 }
